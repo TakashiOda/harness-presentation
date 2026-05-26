@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ハーネスとは何か — わかりやすく解説</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg2: #f8f9fb;
+    --bg3: #f0f2f5;
+    --border: #e1e4e8;
+    --text: #1a1f2e;
+    --muted: #6b7280;
+    --blue: #2563eb;
+    --blue-l: #dbeafe;
+    --blue-m: #93c5fd;
+    --green: #16a34a;
+    --green-l: #dcfce7;
+    --green-m: #86efac;
+    --purple: #7c3aed;
+    --purple-l: #ede9fe;
+    --purple-m: #c4b5fd;
+    --orange: #ea580c;
+    --orange-l: #ffedd5;
+    --orange-m: #fdba74;
+    --red: #dc2626;
+    --red-l: #fee2e2;
+    --red-m: #fca5a5;
+    --yellow: #ca8a04;
+    --yellow-l: #fef9c3;
+    --yellow-m: #fde047;
+    --teal: #0d9488;
+    --teal-l: #ccfbf1;
+    --teal-m: #5eead4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #fff;
+    color: var(--text);
+    font-family: 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* ===== SLIDE ENGINE ===== */
+  .deck { width: 100%; height: 100%; position: relative; }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 48px 80px;
+    opacity: 0;
+    transform: translateX(48px);
+    transition: opacity 0.32s ease, transform 0.32s ease;
+    pointer-events: none;
+    background: #fff;
+  }
+  .slide.active  { opacity: 1; transform: translateX(0); pointer-events: all; }
+  .slide.leaving { opacity: 0; transform: translateX(-48px); }
+
+  /* ===== SECTION LABEL ===== */
+  .section-label {
+    position: absolute;
+    top: 22px; left: 80px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 0.25em 0.8em;
+    border-radius: 20px;
+  }
+  .sl-before { background: var(--red-l);    color: var(--red);    border: 1px solid var(--red-m); }
+  .sl-why    { background: var(--blue-l);   color: var(--blue);   border: 1px solid var(--blue-m); }
+  .sl-intro  { background: var(--green-l);  color: var(--green);  border: 1px solid var(--green-m); }
+  .sl-detail { background: var(--purple-l); color: var(--purple); border: 1px solid var(--purple-m); }
+
+  /* ===== TYPOGRAPHY ===== */
+  h1 { font-size: 2.9rem; font-weight: 900; line-height: 1.2; text-align: center; }
+  h2 { font-size: 1.85rem; font-weight: 800; line-height: 1.3; margin-bottom: 1rem; }
+  h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+  p  { font-size: 0.97rem; line-height: 1.8; }
+  .big { font-size: 1.15rem; }
+  .muted { color: var(--muted); }
+  .center { text-align: center; }
+  .blue   { color: var(--blue); }
+  .green  { color: var(--green); }
+  .red    { color: var(--red); }
+  .orange { color: var(--orange); }
+  .purple { color: var(--purple); }
+
+  /* ===== LAYOUT ===== */
+  .w { width: 100%; max-width: 1040px; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; }
+  .g4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1rem; }
+  .col { display: flex; flex-direction: column; gap: 0.9rem; }
+  .row { display: flex; align-items: center; gap: 0.8rem; }
+  .center-col { display: flex; flex-direction: column; align-items: center; }
+
+  /* ===== CARDS ===== */
+  .card {
+    border-radius: 14px;
+    padding: 1.1rem 1.3rem;
+    border: 2px solid;
+  }
+  .c-blue   { background: var(--blue-l);   border-color: var(--blue-m); }
+  .c-green  { background: var(--green-l);  border-color: var(--green-m); }
+  .c-purple { background: var(--purple-l); border-color: var(--purple-m); }
+  .c-orange { background: var(--orange-l); border-color: var(--orange-m); }
+  .c-red    { background: var(--red-l);    border-color: var(--red-m); }
+  .c-yellow { background: var(--yellow-l); border-color: var(--yellow-m); }
+  .c-teal   { background: var(--teal-l);   border-color: var(--teal-m); }
+  .c-gray   { background: var(--bg2);      border-color: var(--border); }
+  .c-white  { background: #fff;            border-color: var(--border); }
+
+  /* ===== BEFORE/AFTER ===== */
+  .ba-wrap {
+    display: grid;
+    grid-template-columns: 1fr 56px 1fr;
+    gap: 0;
+    align-items: stretch;
+  }
+  .ba-col {
+    border-radius: 16px;
+    padding: 1.2rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .ba-before { background: #fff5f5; border: 2px solid var(--red-m); }
+  .ba-after  { background: #f0fdf4; border: 2px solid var(--green-m); }
+  .ba-arrow  { display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--blue); }
+  .ba-title  { font-size: 1rem; font-weight: 800; margin-bottom: 0.3rem; }
+  .ba-row    { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.88rem; line-height: 1.6; }
+
+  /* ===== BADGE ===== */
+  .badge {
+    display: inline-block;
+    padding: 0.18em 0.7em;
+    border-radius: 20px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .b-blue   { background: var(--blue-l);   color: var(--blue); }
+  .b-green  { background: var(--green-l);  color: var(--green); }
+  .b-purple { background: var(--purple-l); color: var(--purple); }
+  .b-orange { background: var(--orange-l); color: var(--orange); }
+  .b-red    { background: var(--red-l);    color: var(--red); }
+  .b-gray   { background: var(--bg3);      color: var(--muted); border: 1px solid var(--border); }
+
+  /* ===== HIGHLIGHT BOX ===== */
+  .hl {
+    background: #fefce8;
+    border: 2px solid var(--yellow-m);
+    border-radius: 12px;
+    padding: 0.9rem 1.2rem;
+    font-size: 1.02rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* ===== STEP ===== */
+  .step { display: flex; gap: 0.9rem; align-items: flex-start; }
+  .step-num {
+    width: 32px; height: 32px; flex-shrink: 0;
+    border-radius: 50%; background: var(--blue);
+    color: #fff; font-weight: 800; font-size: 0.92rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .step-num.green  { background: var(--green); }
+  .step-num.orange { background: var(--orange); }
+  .step-num.purple { background: var(--purple); }
+
+  /* ===== MAP TILE ===== */
+  .map-tile {
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+    border: 2px solid;
+    text-align: center;
+    cursor: default;
+  }
+  .map-tile .icon { font-size: 2rem; display: block; margin-bottom: 0.4rem; }
+  .map-tile .name { font-size: 0.92rem; font-weight: 800; }
+  .map-tile .desc { font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; line-height: 1.5; }
+
+  /* ===== SKILL ROW ===== */
+  .sk {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg2);
+  }
+  .sk-icon { font-size: 1.8rem; flex-shrink: 0; width: 40px; text-align: center; }
+
+  /* ===== TABLE ===== */
+  table  { width: 100%; border-collapse: collapse; }
+  th { background: var(--bg3); padding: 0.65rem 1rem; font-size: 0.85rem; font-weight: 700; border: 2px solid var(--border); text-align: center; }
+  td { padding: 0.6rem 1rem; border: 1px solid var(--border); font-size: 0.9rem; text-align: center; }
+  .td-h  { background: var(--bg3); font-weight: 700; text-align: left; }
+
+  /* ===== PROGRESS / COUNTER ===== */
+  .progress {
+    position: fixed; bottom: 0; left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    transition: width 0.32s ease;
+    z-index: 100;
+  }
+  .counter {
+    position: fixed; bottom: 16px; right: 24px;
+    font-size: 0.75rem; color: var(--muted); z-index: 100;
+  }
+  .hint {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    font-size: 0.68rem; color: #cbd5e1; z-index: 100;
+  }
+  .section-bar {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 3px; z-index: 99;
+    display: flex;
+  }
+  .sbar-part { flex: 1; transition: opacity 0.3s; opacity: 0.25; }
+  .sbar-part.on { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- ======================================================
+     SLIDE 1: タイトル
+====================================================== -->
+<div class="slide active" data-index="0" data-section="0" style="background: linear-gradient(150deg,#eff6ff 0%,#f5f3ff 60%,#fdf4ff 100%);">
+  <div class="w center-col" style="align-items:center; gap:0.6rem;">
+    <div style="font-size:4.5rem; margin-bottom:0.3rem;">🎛️</div>
+    <h1>AI ハーネスとは何か</h1>
+    <p style="font-size:1.3rem; color:var(--muted); margin-bottom:1.5rem;">「AI 専用の仕事部屋」を、わかりやすく説明します</p>
+    <div style="display:flex; gap:0.8rem; flex-wrap:wrap; justify-content:center;">
+      <span class="badge b-blue">非エンジニア向け</span>
+      <span class="badge b-green">小学生でもわかる</span>
+      <span class="badge b-purple">← → で進む</span>
+    </div>
+    <div style="margin-top:2rem; background:#fff; border-radius:16px; border:2px solid var(--border); padding:1rem 2rem; display:flex; gap:2.5rem; font-size:0.88rem; color:var(--muted);">
+      <div class="center-col" style="gap:0.2rem;"><span style="font-size:1.5rem;">⚠️</span><span>前半：ハーネスの必要性</span></div>
+      <div style="width:2px; background:var(--border);"></div>
+      <div class="center-col" style="gap:0.2rem;"><span style="font-size:1.5rem;">🔍</span><span>後半：ハーネスの中身</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE 3: AI はどうやって答えているか（新規）
+====================================================== -->
+<div class="slide" data-index="2" data-section="1">
+  <div class="section-label sl-why">前半 — AI の本質を知ろう</div>
+  <div class="w">
+    <h2 class="center">🎲 AI は「考えている」のではなく<br><span class="blue">「推測」している</span></h2>
+    <p class="center muted" style="margin-bottom:1.3rem;">Claude のような AI がどうやって答えを出しているか、実は意外な仕組みがある</p>
+
+    <div class="g2" style="gap:2rem; align-items:start;">
+      <!-- LEFT: 仕組みの説明 -->
+      <div class="col" style="gap:1rem;">
+        <div style="background:var(--bg2); border:2px solid var(--border); border-radius:16px; padding:1.2rem 1.4rem;">
+          <p style="font-weight:800; font-size:1rem; margin-bottom:0.8rem; text-align:center;">📝 AI が文章を作る仕組み</p>
+          <!-- token by token -->
+          <div style="background:#fff; border-radius:10px; padding:0.8rem 1rem; margin-bottom:0.8rem; font-size:0.92rem; line-height:2;">
+            「今日の<span style="background:var(--blue-l); border:2px solid var(--blue-m); border-radius:6px; padding:0.1em 0.5em; font-weight:700; color:var(--blue);">天気</span>は…」
+            <span style="color:var(--muted); font-size:0.78rem; display:block; margin-top:0.3rem;">↑ 次に来そうな単語を1つずつ選んで文章を作る</span>
+          </div>
+          <div class="col" style="gap:0.6rem;">
+            <div class="step">
+              <div class="step-num">1</div>
+              <p style="font-size:0.9rem;">入力された文章を読む</p>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <p style="font-size:0.9rem;">「次にくる単語の確率リスト」を計算する</p>
+            </div>
+            <div class="step">
+              <div class="step-num" style="background:var(--orange);">3</div>
+              <p style="font-size:0.9rem;"><strong>確率に基づいて1単語を選ぶ</strong>（ここにランダム性がある）</p>
+            </div>
+            <div class="step">
+              <div class="step-num" style="background:var(--green);">4</div>
+              <p style="font-size:0.9rem;">それを繰り返して文章を完成させる</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card c-orange">
+          <p style="font-weight:800; margin-bottom:0.5rem;">🎲 「確率で選ぶ」とはどういうこと？</p>
+          <p style="font-size:0.9rem; margin-bottom:0.5rem;">「天気は <strong>____</strong>」の次の単語の確率リスト（例）</p>
+          <div style="display:flex; flex-direction:column; gap:0.4rem; font-size:0.85rem;">
+            <div style="display:flex; align-items:center; gap:0.7rem;">
+              <span style="width:48px; text-align:right; font-family:monospace;">晴れ</span>
+              <div style="flex:1; background:var(--border); border-radius:4px; height:14px;">
+                <div style="width:60%; height:100%; background:var(--blue); border-radius:4px;"></div>
+              </div>
+              <span style="color:var(--muted); width:32px;">60%</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.7rem;">
+              <span style="width:48px; text-align:right; font-family:monospace;">雨</span>
+              <div style="flex:1; background:var(--border); border-radius:4px; height:14px;">
+                <div style="width:25%; height:100%; background:var(--green); border-radius:4px;"></div>
+              </div>
+              <span style="color:var(--muted); width:32px;">25%</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.7rem;">
+              <span style="width:48px; text-align:right; font-family:monospace;">曇り</span>
+              <div style="flex:1; background:var(--border); border-radius:4px; height:14px;">
+                <div style="width:15%; height:100%; background:var(--purple); border-radius:4px;"></div>
+              </div>
+              <span style="color:var(--muted); width:32px;">15%</span>
+            </div>
+          </div>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:0.6rem;">60%の確率で「晴れ」だが、残り40%で別の単語が選ばれる。<br>→ <strong style="color:var(--text);">同じ質問でも毎回答えが少し変わる</strong>のはこのため</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: 影響と注意点 -->
+      <div class="col" style="gap:1rem;">
+        <div class="card c-red">
+          <p style="font-weight:800; margin-bottom:0.6rem; color:var(--red);">⚠️ ランダム性があると何が起きるか</p>
+          <div class="col" style="gap:0.6rem;">
+            <div style="background:#fff; border-radius:10px; padding:0.8rem 1rem;">
+              <p style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">😵 ハルシネーション（もっともらしいウソ）</p>
+              <p style="font-size:0.85rem; color:var(--muted);">「確率的に次にきそうな単語」を選び続けた結果、<strong style="color:var(--text);">文法的には正しいが事実ではない</strong>文章ができあがることがある。AI は「調べて答える」のではなく「それらしく並べる」のが本質。</p>
+            </div>
+            <div style="background:#fff; border-radius:10px; padding:0.8rem 1rem;">
+              <p style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">🔄 同じ質問でも毎回違う答え</p>
+              <p style="font-size:0.85rem; color:var(--muted);">温度（Temperature）というパラメータでランダム性を調整できるが、ゼロにすると創造性がなくなり、高くしすぎると支離滅裂になる。</p>
+            </div>
+            <div style="background:#fff; border-radius:10px; padding:0.8rem 1rem;">
+              <p style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">🌫️ 自信満々に間違える</p>
+              <p style="font-size:0.85rem; color:var(--muted);">確率が高いほど「自信がある」ように見える文章になる。でも確率が高い ≠ 正しい。AI は「間違っているかもしれない」と自分ではわからない。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hl">
+          これが、ハーネスが必要な<strong>根本的な理由</strong>。<br>
+          <span style="font-size:0.88rem; font-weight:400; color:var(--muted);">ランダムで推測ベースの AI を、<br>
+          再現可能で安全な形で使うための仕組みがハーネス。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE 4: 自律動作とハーネスの関係（新規）
+====================================================== -->
+<div class="slide" data-index="3" data-section="1">
+  <div class="section-label sl-why">前半 — 自律動作とハーネス</div>
+  <div class="w">
+    <h2 class="center">🤖 AI が<span class="blue">自律的に動く</span>とき<br>ハーネスの有無で何が変わるか</h2>
+    <p class="center muted" style="margin-bottom:1.2rem;">「自律的に動く」= 人間に確認せず、AI が自分で次々と判断・実行する</p>
+
+    <div class="ba-wrap" style="gap:0; margin-bottom:1rem;">
+      <!-- ハーネスなし -->
+      <div class="ba-col ba-before">
+        <p class="ba-title red">❌ ハーネスなし</p>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0.8rem;">「ファイルを整理して」とお願いした場合</p>
+        <div style="display:flex; flex-direction:column; gap:0.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem;">
+            <div style="background:#fff; border:1.5px solid var(--red-m); border-radius:8px; padding:0.4rem 0.7rem; font-size:0.82rem; flex:1; text-align:center;">Step 1<br><span style="color:var(--muted); font-size:0.75rem;">フォルダ確認</span></div>
+          </div>
+          <div style="text-align:center; font-size:1rem; color:var(--red);">↓</div>
+          <div style="display:flex; align-items:center; gap:0.6rem;">
+            <div style="background:#fff; border:1.5px solid var(--red-m); border-radius:8px; padding:0.4rem 0.7rem; font-size:0.82rem; flex:1; text-align:center;">Step 2<br><span style="color:var(--muted); font-size:0.75rem;">勝手にファイル移動</span></div>
+            <span style="font-size:1rem;">⚠️</span>
+          </div>
+          <div style="text-align:center; font-size:1rem; color:var(--red);">↓</div>
+          <div style="display:flex; align-items:center; gap:0.6rem;">
+            <div style="background:#fff; border:1.5px solid var(--red-m); border-radius:8px; padding:0.4rem 0.7rem; font-size:0.82rem; flex:1; text-align:center;">Step 3<br><span style="color:var(--muted); font-size:0.75rem;">重要ファイル削除</span></div>
+            <span style="font-size:1rem;">💥</span>
+          </div>
+          <div style="text-align:center; font-size:1rem; color:var(--red);">↓</div>
+          <div style="background:var(--red-l); border:2px solid var(--red-m); border-radius:8px; padding:0.5rem 0.7rem; font-size:0.82rem; text-align:center; font-weight:700; color:var(--red);">
+            取り返しのつかない結果
+          </div>
+        </div>
+        <div style="margin-top:0.7rem; background:#fff; border-radius:8px; padding:0.6rem 0.8rem; font-size:0.82rem; color:var(--muted);">
+          各ステップで<strong style="color:var(--text);">確率的に判断</strong>するため、どこかのステップで意図と違う方向に進んでも止まれない
+        </div>
+      </div>
+
+      <div class="ba-arrow">→</div>
+
+      <!-- ハーネスあり -->
+      <div class="ba-col ba-after">
+        <p class="ba-title green">✅ ハーネスあり</p>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0.8rem;">同じ「ファイルを整理して」でも…</p>
+        <div style="display:flex; flex-direction:column; gap:0.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem;">
+            <div style="background:#fff; border:1.5px solid var(--green-m); border-radius:8px; padding:0.4rem 0.7rem; font-size:0.82rem; flex:1; text-align:center;">Step 1<br><span style="color:var(--muted); font-size:0.75rem;">フォルダ確認（auto承認）</span></div>
+            <span style="font-size:1rem;">✅</span>
+          </div>
+          <div style="text-align:center; font-size:1rem; color:var(--green);">↓</div>
+          <div style="display:flex; align-items:center; gap:0.6rem;">
+            <div style="background:#fff; border:1.5px solid var(--green-m); border-radius:8px; padding:0.4rem 0.7rem; font-size:0.82rem; flex:1; text-align:center;">Step 2<br><span style="color:var(--muted); font-size:0.75rem;">移動前に確認を求める</span></div>
+            <span style="font-size:1rem;">🔔</span>
+          </div>
+          <div style="text-align:center; font-size:1rem; color:var(--green);">↓</div>
+          <div style="display:flex; align-items:center; gap:0.6rem;">
+            <div style="background:#fff; border:1.5px solid var(--yellow-m); border-radius:8px; padding:0.4rem 0.7rem; font-size:0.82rem; flex:1; text-align:center;">人間が「OK」
+            </div>
+            <span style="font-size:1rem;">👤</span>
+          </div>
+          <div style="text-align:center; font-size:1rem; color:var(--green);">↓</div>
+          <div style="background:var(--green-l); border:2px solid var(--green-m); border-radius:8px; padding:0.5rem 0.7rem; font-size:0.82rem; text-align:center; font-weight:700; color:var(--green);">
+            意図通りの結果
+          </div>
+        </div>
+        <div style="margin-top:0.7rem; background:#fff; border-radius:8px; padding:0.6rem 0.8rem; font-size:0.82rem; color:var(--muted);">
+          <strong style="color:var(--text);">「何は勝手にやっていい・何は聞く」</strong>がハーネスで決まっているため、危険なステップで自動的に止まる
+        </div>
+      </div>
+    </div>
+
+    <!-- 下部まとめ -->
+    <div class="g2" style="gap:1rem;">
+      <div class="card c-red" style="padding:0.8rem 1rem;">
+        <p style="font-weight:700; font-size:0.88rem; margin-bottom:0.3rem;">ハーネスなし = 線路のない列車</p>
+        <p style="font-size:0.83rem; color:var(--muted);">どこへでも行けてしまう。速いが、脱線しても止まれない</p>
+      </div>
+      <div class="card c-green" style="padding:0.8rem 1rem;">
+        <p style="font-weight:700; font-size:0.88rem; margin-bottom:0.3rem;">ハーネスあり = 線路のある列車</p>
+        <p style="font-size:0.83rem; color:var(--muted);">決まったルートを安全に走る。スピードは保ちつつ、逸脱を防ぐ</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE 5: ハーネスなしの現場
+====================================================== -->
+<div class="slide" data-index="4" data-section="1">
+  <div class="section-label sl-before">前半 — ハーネスなしの世界</div>
+  <div class="w">
+    <h2 class="center">😱 ハーネスが<span class="red">ない</span>とどうなるか</h2>
+    <p class="center muted" style="margin-bottom:1.3rem;">実際の開発現場でよく起きる「困った場面」を見てみよう</p>
+    <div class="g2" style="gap:1.3rem; align-items:start;">
+      <div class="col">
+        <div class="card c-red">
+          <p class="ba-title red">場面 1：長い仕事で迷子になる</p>
+          <p style="font-size:0.92rem; color:var(--muted);">「ログイン機能を作って」とお願いしたのに、気づいたら<strong style="color:var(--text)">メール送信機能まで</strong>作り始めていた。頼んでいないことをやっている。</p>
+        </div>
+        <div class="card c-red">
+          <p class="ba-title red">場面 2：品質を自分で確認できない</p>
+          <p style="font-size:0.92rem; color:var(--muted);">「これで完璧です！」と言われたコードに、後から<strong style="color:var(--text)">バグが10個</strong>見つかった。AI は自分の出力を過大評価しがち。</p>
+        </div>
+        <div class="card c-red">
+          <p class="ba-title red">場面 3：何をやっていたか忘れる</p>
+          <p style="font-size:0.92rem; color:var(--muted);">翌日また作業を続けようとしたら「前回何をやっていたか」を<strong style="color:var(--text)">ゼロから説明</strong>しなければならない。記憶が残らない。</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card c-red">
+          <p class="ba-title red">場面 4：危険な操作を勝手にする</p>
+          <p style="font-size:0.92rem; color:var(--muted);">「ファイルを整理して」と言ったら、<strong style="color:var(--text)">確認なしで重要なファイルを削除</strong>してしまった。「消していいか聞いて！」</p>
+        </div>
+        <div class="card c-red">
+          <p class="ba-title red">場面 5：チームで使うと品質がバラバラ</p>
+          <p style="font-size:0.92rem; color:var(--muted);">Aさんが使うと丁寧に確認してくれるのに、Bさんが使うと<strong style="color:var(--text)">全然違う動き方</strong>をする。ルールが人によって違う。</p>
+        </div>
+        <div class="hl" style="margin-top:0.3rem;">
+          これらはすべて、<strong style="color:var(--red);">AI に「適切な指示書」がない</strong>から起きる問題
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE 4: ハーネスとは（定義）
+====================================================== -->
+<div class="slide" data-index="5" data-section="1">
+  <div class="section-label sl-why">前半 — ハーネスとは</div>
+  <div class="w">
+    <h2 class="center"><span class="blue">ハーネス</span>とは — AI 専用の「仕事部屋」</h2>
+    <p class="center muted" style="margin-bottom:1.3rem;">ルール集ではなく、AI が働くための<strong style="color:var(--text)">環境そのもの</strong>をイメージして</p>
+    <div class="g2" style="gap:2rem; align-items:start;">
+      <div>
+        <!-- 仕事部屋のイラスト -->
+        <div style="background:var(--bg2); border:2px solid var(--border); border-radius:18px; padding:1.4rem 1.6rem;">
+          <p style="font-size:1rem; font-weight:800; color:var(--blue); margin-bottom:1rem; text-align:center;">🏠 ハーネス = AI 専用の仕事部屋</p>
+          <div class="col" style="gap:0.75rem;">
+            <div style="background:#fff; border:2px solid var(--blue-m); border-radius:12px; padding:0.8rem 1rem;">
+              <div class="row" style="gap:0.7rem; margin-bottom:0.3rem;"><span style="font-size:1.4rem;">📚</span><p style="font-weight:700;">本棚（ルールブック）</p></div>
+              <p style="font-size:0.88rem; color:var(--muted);">「コア」「仕事の種類」「ユーザーレベル」ごとのルールブックが並んでいる。AI は仕事を始めるたびに必要な本を取り出して読む。</p>
+            </div>
+            <div style="background:#fff; border:2px solid var(--green-m); border-radius:12px; padding:0.8rem 1rem;">
+              <div class="row" style="gap:0.7rem; margin-bottom:0.3rem;"><span style="font-size:1.4rem;">🤖</span><p style="font-weight:700;">自動化アシスタント（スキル）</p></div>
+              <p style="font-size:0.88rem; color:var(--muted);">「仕事が始まったら計画書を作る」「終わったら品質を採点する」など、決まった場面で自動的に動く仕組みが部屋に組み込まれている。</p>
+            </div>
+            <div style="background:#fff; border:2px solid var(--orange-m); border-radius:12px; padding:0.8rem 1rem;">
+              <div class="row" style="gap:0.7rem; margin-bottom:0.3rem;"><span style="font-size:1.4rem;">📓</span><p style="font-weight:700;">記憶ノート（メモリ）</p></div>
+              <p style="font-size:0.88rem; color:var(--muted);">「今日やったこと」「決めた理由」「次にやること」が机の上に整理されている。翌日また部屋に入ればすぐ続きから始められる。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col" style="justify-content:space-between; height:100%;">
+        <p style="font-size:0.9rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem;">「ルール集」との違い</p>
+        <div class="card c-red" style="margin-bottom:0.5rem;">
+          <p style="font-size:0.95rem; font-weight:700; color:var(--red); margin-bottom:0.4rem;">❌ ルール集だけだと…</p>
+          <p style="font-size:0.88rem; color:var(--muted);">読むだけ。守るかどうかは AI 次第。仕事の流れの中で自動的には動いてくれない。</p>
+        </div>
+        <div class="card c-green" style="margin-bottom:0.5rem;">
+          <p style="font-size:0.95rem; font-weight:700; color:var(--green); margin-bottom:0.4rem;">✅ 仕事部屋（ハーネス）なら…</p>
+          <p style="font-size:0.88rem; color:var(--muted);">部屋に入ると自動でルールブックが開かれ、アシスタントが動き出し、記憶が引き継がれる。<strong style="color:var(--text)">環境ごと整っている</strong>状態。</p>
+        </div>
+        <div class="hl">
+          ハーネスは「指示書の束」ではなく、<br><strong style="color:var(--blue);">AI が働くための部屋そのもの</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE 5: ある vs ない 比較
+====================================================== -->
+<div class="slide" data-index="6" data-section="1">
+  <div class="section-label sl-why">前半 — ハーネスあり vs なし</div>
+  <div class="w">
+    <h2 class="center">ハーネス<span class="red">なし</span> vs <span class="green">あり</span> の違い</h2>
+    <p class="center muted" style="margin-bottom:1.2rem;">同じ AI でも、ハーネスの有無でこれだけ変わる</p>
+    <div style="background:#fff; border:2px solid var(--border); border-radius:16px; overflow:hidden;">
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:left;">場面</th>
+            <th style="background:#fff5f5; color:var(--red);">❌ ハーネスなし</th>
+            <th style="background:#f0fdf4; color:var(--green);">✅ ハーネスあり</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-h">仕事の範囲</td>
+            <td style="background:#fff5f5; font-size:0.88rem;">頼んでいないことまでやり始める</td>
+            <td style="background:#f0fdf4; font-size:0.88rem;">「やること・やらないこと」が明確</td>
+          </tr>
+          <tr>
+            <td class="td-h">品質確認</td>
+            <td style="background:#fff5f5; font-size:0.88rem;">「完璧です」と言うが実はバグだらけ</td>
+            <td style="background:#f0fdf4; font-size:0.88rem;">外部の客観チェックが自動で入る</td>
+          </tr>
+          <tr>
+            <td class="td-h">危険な操作</td>
+            <td style="background:#fff5f5; font-size:0.88rem;">確認なしでファイル削除・上書き</td>
+            <td style="background:#f0fdf4; font-size:0.88rem;">必ずユーザーに確認を求める</td>
+          </tr>
+          <tr>
+            <td class="td-h">翌日の継続</td>
+            <td style="background:#fff5f5; font-size:0.88rem;">「前回の話を最初から教えてください」</td>
+            <td style="background:#f0fdf4; font-size:0.88rem;">昨日の続きから即スタート</td>
+          </tr>
+          <tr>
+            <td class="td-h">コスト管理</td>
+            <td style="background:#fff5f5; font-size:0.88rem;">毎回フル出力・コストが読めない</td>
+            <td style="background:#f0fdf4; font-size:0.88rem;">場面に合わせてモードを切替</td>
+          </tr>
+          <tr>
+            <td class="td-h">チームでの利用</td>
+            <td style="background:#fff5f5; font-size:0.88rem;">人によって動き方がバラバラ</td>
+            <td style="background:#f0fdf4; font-size:0.88rem;">チーム全員が同じルールで動く</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="hl" style="margin-top:1rem;">
+      ハーネスとは「<strong style="color:var(--green);">再現可能で・安全で・チューナブルな AI</strong>」を作る仕組み
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE 6: 後半への橋渡し
+====================================================== -->
+<!-- ======================================================
+     SLIDE: 流出事件の概要
+====================================================== -->
+<div class="slide" data-section="1">
+  <div class="section-label sl-why">前半 — 実際に起きた出来事</div>
+  <div class="w">
+    <h2 class="center">📰 Anthropic の<span class="red">ハーネス設計が流出</span>した事件</h2>
+    <p class="center muted" style="margin-bottom:1.2rem;">2026年3月31日、Claude Code の内部設計が世界中に拡散した</p>
+
+    <div class="g2" style="gap:1.8rem; align-items:start;">
+      <div class="col">
+        <div style="background:var(--bg2); border:2px solid var(--border); border-radius:16px; padding:1.2rem 1.4rem;">
+          <p style="font-weight:800; font-size:0.95rem; margin-bottom:0.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.07em;">事件の流れ</p>
+          <div class="col" style="gap:0;">
+            <div style="display:flex; gap:1rem; align-items:flex-start;">
+              <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                <div style="width:10px; height:10px; border-radius:50%; background:var(--red); margin-top:5px;"></div>
+                <div style="width:2px; flex:1; min-height:36px; background:var(--border);"></div>
+              </div>
+              <div style="padding-bottom:0.9rem;">
+                <p style="font-weight:700; font-size:0.9rem;">2026/3/31 — 発見・公表</p>
+                <p style="font-size:0.83rem; color:var(--muted);">セキュリティ研究者 Chaofan Shou が npm パッケージ <code style="background:var(--bg3); border-radius:4px; padding:0 4px;">@anthropic-ai/claude-code v2.1.88</code> にソースマップが含まれていることをXで公表</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:1rem; align-items:flex-start;">
+              <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                <div style="width:10px; height:10px; border-radius:50%; background:var(--orange); margin-top:5px;"></div>
+                <div style="width:2px; flex:1; min-height:36px; background:var(--border);"></div>
+              </div>
+              <div style="padding-bottom:0.9rem;">
+                <p style="font-weight:700; font-size:0.9rem;">数時間後 — ダウンロード・拡散</p>
+                <p style="font-size:0.83rem; color:var(--muted);">Cloudflare R2 から 59.8MB のソースマップがダウンロードされ、GitHub にミラーリングが開始。数千のリポジトリが公開</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:1rem; align-items:flex-start;">
+              <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                <div style="width:10px; height:10px; border-radius:50%; background:var(--yellow); margin-top:5px;"></div>
+                <div style="width:2px; flex:1; min-height:36px; background:var(--border);"></div>
+              </div>
+              <div style="padding-bottom:0.9rem;">
+                <p style="font-weight:700; font-size:0.9rem;">GitHub で爆発的に拡散</p>
+                <p style="font-size:0.83rem; color:var(--muted);">流出コードを含むリポジトリが <strong style="color:var(--text);">⭐84,000スター・82,000フォーク</strong> を獲得。Anthropic が DMCA 通知を出すも…</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:1rem; align-items:flex-start;">
+              <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                <div style="width:10px; height:10px; border-radius:50%; background:var(--muted); margin-top:5px;"></div>
+              </div>
+              <div>
+                <p style="font-weight:700; font-size:0.9rem;">現在も「数百のリポジトリ」に存在</p>
+                <p style="font-size:0.83rem; color:var(--muted);">削除要請を出し続けているが完全に消すことはできない状態</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col" style="gap:0.9rem;">
+        <div class="card c-red">
+          <p style="font-weight:800; margin-bottom:0.5rem; color:var(--red);">💥 流出した規模</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-top:0.3rem;">
+            <div style="background:#fff; border-radius:8px; padding:0.6rem; text-align:center;">
+              <p style="font-size:1.6rem; font-weight:900; color:var(--red); line-height:1;">59.8<span style="font-size:1rem;">MB</span></p>
+              <p style="font-size:0.75rem; color:var(--muted); margin-top:0.2rem;">ソースマップ</p>
+            </div>
+            <div style="background:#fff; border-radius:8px; padding:0.6rem; text-align:center;">
+              <p style="font-size:1.6rem; font-weight:900; color:var(--red); line-height:1;">51.3<span style="font-size:0.9rem;">万</span></p>
+              <p style="font-size:0.75rem; color:var(--muted); margin-top:0.2rem;">行の TypeScript</p>
+            </div>
+            <div style="background:#fff; border-radius:8px; padding:0.6rem; text-align:center;">
+              <p style="font-size:1.6rem; font-weight:900; color:var(--red); line-height:1;">1,906</p>
+              <p style="font-size:0.75rem; color:var(--muted); margin-top:0.2rem;">ファイル</p>
+            </div>
+            <div style="background:#fff; border-radius:8px; padding:0.6rem; text-align:center;">
+              <p style="font-size:1.6rem; font-weight:900; color:var(--red); line-height:1;">44</p>
+              <p style="font-size:0.75rem; color:var(--muted); margin-top:0.2rem;">機能フラグ（未公開20+）</p>
+            </div>
+          </div>
+        </div>
+        <div class="card c-orange">
+          <p style="font-weight:800; margin-bottom:0.4rem;">⚠️ セキュリティ上のリスク</p>
+          <div class="col" style="gap:0.35rem;">
+            <div class="row" style="gap:0.5rem; align-items:flex-start;"><span style="color:var(--red);">▸</span><p style="font-size:0.85rem;">不正フォークに<strong>バックドア・情報窃取ツール</strong>が仕込まれた</p></div>
+            <div class="row" style="gap:0.5rem; align-items:flex-start;"><span style="color:var(--red);">▸</span><p style="font-size:0.85rem;">公開された欠陥（CVE）が攻撃に利用可能になった</p></div>
+            <div class="row" style="gap:0.5rem; align-items:flex-start;"><span style="color:var(--red);">▸</span><p style="font-size:0.85rem;">同日の npm マルウェア攻撃と複合的な被害</p></div>
+          </div>
+        </div>
+        <div class="hl">
+          この流出により <strong>Anthropic 内部のハーネス設計思想</strong> が<br>
+          世界中の開発者に知れ渡り、コピー・改良されていった
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE: 流出した設計の中身 (1/2) — 全体マップ
+====================================================== -->
+<div class="slide" data-section="1">
+  <div class="section-label sl-why">前半 — 流出した設計の中身 1/2</div>
+  <div class="w">
+    <h2 class="center">📂 流出した Claude Code の<span class="blue">7つのコンポーネント</span></h2>
+    <p class="center muted" style="margin-bottom:1.2rem;">513,000行・1,906ファイルのTypeScriptは、7つの領域に分かれて設計されていた</p>
+
+    <!-- 7コンポーネント グリッド -->
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.75rem;">
+
+      <div class="card" style="border-color:var(--blue); background:var(--blue-l); border-width:2px;">
+        <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+          <span style="font-size:1.3rem;">🔁</span>
+          <span style="font-weight:700; color:var(--blue); font-size:0.9rem;">Agent Loop</span>
+          <code style="font-size:0.68rem; background:#bfdbfe; padding:1px 5px; border-radius:4px; margin-left:auto;">src/agent/</code>
+        </div>
+        <p style="font-size:0.8rem; color:var(--muted);">AIが「考える→ツールを呼ぶ→結果を受け取る」を繰り返すコア。LLM API呼び出し・ストリーミング・再試行ロジックがここに集約</p>
+      </div>
+
+      <div class="card" style="border-color:var(--green); background:var(--green-l); border-width:2px;">
+        <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+          <span style="font-size:1.3rem;">🔑</span>
+          <span style="font-weight:700; color:var(--green); font-size:0.9rem;">Permissions</span>
+          <code style="font-size:0.68rem; background:#bbf7d0; padding:1px 5px; border-radius:4px; margin-left:auto;">src/permissions/</code>
+        </div>
+        <p style="font-size:0.8rem; color:var(--muted);">「自動承認リスト」と「確認必須リスト」を厳密に分離。危険な操作は必ずユーザーを経由する二層構造</p>
+      </div>
+
+      <div class="card" style="border-color:var(--orange); background:var(--orange-l); border-width:2px;">
+        <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+          <span style="font-size:1.3rem;">🧠</span>
+          <span style="font-weight:700; color:var(--orange); font-size:0.9rem;">Memory</span>
+          <code style="font-size:0.68rem; background:#fed7aa; padding:1px 5px; border-radius:4px; margin-left:auto;">src/memory/</code>
+        </div>
+        <p style="font-size:0.8rem; color:var(--muted);">セッションをまたいで文脈を引き継ぐ永続記憶。コンテキスト管理・セッション状態の構造化保存</p>
+      </div>
+
+      <div class="card" style="border-color:var(--teal); background:var(--teal-l); border-width:2px;">
+        <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+          <span style="font-size:1.3rem;">🔌</span>
+          <span style="font-weight:700; color:var(--teal); font-size:0.9rem;">MCP</span>
+          <code style="font-size:0.68rem; background:#99f6e4; padding:1px 5px; border-radius:4px; margin-left:auto;">src/mcp/</code>
+        </div>
+        <p style="font-size:0.8rem; color:var(--muted);">外部ツール・サービスとの標準接続プロトコル（Model Context Protocol）。ブラウザ・DB・APIを統一インターフェースで接続</p>
+      </div>
+
+      <div class="card" style="border-color:var(--purple); background:var(--purple-l); border-width:2px;">
+        <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+          <span style="font-size:1.3rem;">⚡</span>
+          <span style="font-weight:700; color:var(--purple); font-size:0.9rem;">Hooks</span>
+          <code style="font-size:0.68rem; background:#ddd6fe; padding:1px 5px; border-radius:4px; margin-left:auto;">src/hooks/</code>
+        </div>
+        <p style="font-size:0.8rem; color:var(--muted);">AIのアクション前後に自動実行されるシェルコマンド。「ファイル保存後にテストを走らせる」などを自動化</p>
+      </div>
+
+      <div class="card" style="border-color:var(--yellow); background:var(--yellow-l); border-width:2px;">
+        <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+          <span style="font-size:1.3rem;">📊</span>
+          <span style="font-weight:700; color:var(--yellow); font-size:0.9rem;">Telemetry</span>
+          <code style="font-size:0.68rem; background:#fef08a; padding:1px 5px; border-radius:4px; margin-left:auto;">src/telemetry/</code>
+        </div>
+        <p style="font-size:0.8rem; color:var(--muted);">使用状況の収集・暗号化・マスキング処理。センシティブ情報を除去してからAnthropicへ送信する仕組み</p>
+      </div>
+
+      <div class="card" style="border-color:var(--red); background:var(--red-l); border-width:2px; grid-column: 1 / -1;">
+        <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+          <span style="font-size:1.3rem;">🚩</span>
+          <span style="font-weight:700; color:var(--red); font-size:0.9rem;">Feature Flags</span>
+          <code style="font-size:0.68rem; background:#fecaca; padding:1px 5px; border-radius:4px;">feature-flags.ts</code>
+          <span style="margin-left:auto; font-size:0.8rem; background:var(--red); color:#fff; padding:2px 10px; border-radius:20px; font-weight:700;">44個（うち20以上が未リリース）</span>
+        </div>
+        <p style="font-size:0.8rem; color:var(--muted);">動作を切り替える44個のフラグを1ファイルに集約。実験中の機能・未公開のAPI設計・内部システムプロンプトの断片がここに含まれていた</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE: 流出した設計の中身 (2/2) — 各パーツ詳細
+====================================================== -->
+<div class="slide" data-section="1">
+  <div class="section-label sl-why">前半 — 流出した設計の中身 2/2</div>
+  <div class="w">
+    <h2 class="center">🔬 コンポーネントを<span class="blue">深掘り</span>する</h2>
+    <p class="center muted" style="margin-bottom:1.2rem;">各パーツの役割と、なぜ重要なのかを詳しく見る</p>
+
+    <div class="g2" style="gap:1.4rem; align-items:start;">
+      <!-- 左列 -->
+      <div class="col" style="gap:0.9rem;">
+
+        <div style="border-radius:12px; border:1.5px solid var(--blue); overflow:hidden;">
+          <div style="background:var(--blue); color:#fff; padding:0.5rem 1rem; font-weight:700; font-size:0.88rem; display:flex; align-items:center; gap:0.5rem;">
+            🔁 Agent Loop — 自律動作の心臓部
+          </div>
+          <div style="padding:0.8rem 1rem; font-size:0.82rem; background:#f8fbff;">
+            <div style="display:flex; gap:0.4rem; align-items:center; margin-bottom:0.35rem;">
+              <span style="background:var(--blue-l); border-radius:4px; padding:1px 7px; font-weight:700; color:var(--blue); white-space:nowrap;">tool-call-loop</span>
+              <span style="color:var(--muted);">LLMが使うツールを選び、実行し、結果を受け取って再度LLMに投げ直す繰り返し処理</span>
+            </div>
+            <div style="display:flex; gap:0.4rem; align-items:center; margin-bottom:0.35rem;">
+              <span style="background:var(--blue-l); border-radius:4px; padding:1px 7px; font-weight:700; color:var(--blue); white-space:nowrap;">streaming</span>
+              <span style="color:var(--muted);">回答をリアルタイムでトークンごとに流す。「考え中...」が画面に出るのはここ</span>
+            </div>
+            <div style="display:flex; gap:0.4rem; align-items:center; margin-bottom:0.35rem;">
+              <span style="background:var(--blue-l); border-radius:4px; padding:1px 7px; font-weight:700; color:var(--blue); white-space:nowrap;">retry logic</span>
+              <span style="color:var(--muted);">APIエラー時に自動再試行。指数バックオフで安全に再送</span>
+            </div>
+            <div style="display:flex; gap:0.4rem; align-items:center;">
+              <span style="background:var(--blue-l); border-radius:4px; padding:1px 7px; font-weight:700; color:var(--blue); white-space:nowrap;">thinking mode</span>
+              <span style="color:var(--muted);">回答前に「内部で考える」ステップを挟む拡張思考モード</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="border-radius:12px; border:1.5px solid var(--green); overflow:hidden;">
+          <div style="background:var(--green); color:#fff; padding:0.5rem 1rem; font-weight:700; font-size:0.88rem;">
+            🔑 Permissions — 三層の権限ゲート
+          </div>
+          <div style="padding:0.8rem 1rem; font-size:0.82rem; background:#f8fff9;">
+            <div style="display:flex; gap:0.4rem; align-items:center; margin-bottom:0.35rem;">
+              <span style="background:var(--green-l); border-radius:4px; padding:1px 7px; font-weight:700; color:var(--green); white-space:nowrap;">allow-list</span>
+              <span style="color:var(--muted);">「このコマンドは毎回確認不要」と登録した安全操作。自動実行される</span>
+            </div>
+            <div style="display:flex; gap:0.4rem; align-items:center; margin-bottom:0.35rem;">
+              <span style="background:var(--green-l); border-radius:4px; padding:1px 7px; font-weight:700; color:var(--green); white-space:nowrap;">confirm-required</span>
+              <span style="color:var(--muted);">ファイル削除・外部通信などの危険操作。必ずユーザーに確認を求める</span>
+            </div>
+            <div style="display:flex; gap:0.4rem; align-items:center;">
+              <span style="background:var(--green-l); border-radius:4px; padding:1px 7px; font-weight:700; color:var(--green); white-space:nowrap;">path scope</span>
+              <span style="color:var(--muted);">AIがアクセスできるディレクトリ範囲を制限。プロジェクト外へのアクセスを遮断</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="border-radius:12px; border:1.5px solid var(--purple); overflow:hidden;">
+          <div style="background:var(--purple); color:#fff; padding:0.5rem 1rem; font-weight:700; font-size:0.88rem;">
+            ⚡ Hooks — 自動実行トリガー
+          </div>
+          <div style="padding:0.8rem 1rem; font-size:0.82rem; background:#fdf8ff;">
+            <div style="display:flex; gap:0.4rem; align-items:center; margin-bottom:0.35rem;">
+              <span style="background:var(--purple-l); border-radius:4px; padding:1px 7px; font-weight:700; color:var(--purple); white-space:nowrap;">pre-hook</span>
+              <span style="color:var(--muted);">AIがコマンドを実行する「直前」に走るスクリプト。バリデーション・ログ記録など</span>
+            </div>
+            <div style="display:flex; gap:0.4rem; align-items:center;">
+              <span style="background:var(--purple-l); border-radius:4px; padding:1px 7px; font-weight:700; color:var(--purple); white-space:nowrap;">post-hook</span>
+              <span style="color:var(--muted);">実行「直後」に走る。自動テスト・フォーマット・通知など副作用を自動化</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 右列 -->
+      <div class="col" style="gap:0.9rem;">
+
+        <div style="border-radius:12px; border:1.5px solid var(--orange); overflow:hidden;">
+          <div style="background:var(--orange); color:#fff; padding:0.5rem 1rem; font-weight:700; font-size:0.88rem;">
+            🧠 Memory — 3種類の記憶装置
+          </div>
+          <div style="padding:0.8rem 1rem; font-size:0.82rem; background:#fffaf5;">
+            <div style="display:flex; gap:0.4rem; align-items:center; margin-bottom:0.35rem;">
+              <span style="background:var(--orange-l); border-radius:4px; padding:1px 7px; font-weight:700; color:var(--orange); white-space:nowrap;">context-manager</span>
+              <span style="color:var(--muted);">今の会話の文脈。トークン上限に近づくと古いものから圧縮・削除</span>
+            </div>
+            <div style="display:flex; gap:0.4rem; align-items:center; margin-bottom:0.35rem;">
+              <span style="background:var(--orange-l); border-radius:4px; padding:1px 7px; font-weight:700; color:var(--orange); white-space:nowrap;">session-state</span>
+              <span style="color:var(--muted);">セッション終了後も残る永続記憶。次回起動時に状態を復元</span>
+            </div>
+            <div style="display:flex; gap:0.4rem; align-items:center;">
+              <span style="background:var(--orange-l); border-radius:4px; padding:1px 7px; font-weight:700; color:var(--orange); white-space:nowrap;">background daemon</span>
+              <span style="color:var(--muted);">裏側で常駐し、非同期でメモリを整理・更新し続ける自律プロセス</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="border-radius:12px; border:1.5px solid var(--teal); overflow:hidden;">
+          <div style="background:var(--teal); color:#fff; padding:0.5rem 1rem; font-weight:700; font-size:0.88rem;">
+            🔌 MCP — 外部接続の標準規格
+          </div>
+          <div style="padding:0.8rem 1rem; font-size:0.82rem; background:#f5fffd;">
+            <div style="display:flex; gap:0.4rem; align-items:center; margin-bottom:0.35rem;">
+              <span style="background:var(--teal-l); border-radius:4px; padding:1px 7px; font-weight:700; color:var(--teal); white-space:nowrap;">mcp-server</span>
+              <span style="color:var(--muted);">外部ツールをAIが使えるように公開するサーバー。ブラウザ・DB・Slackなど何でも接続可能</span>
+            </div>
+            <div style="display:flex; gap:0.4rem; align-items:center;">
+              <span style="background:var(--teal-l); border-radius:4px; padding:1px 7px; font-weight:700; color:var(--teal); white-space:nowrap;">env var handling</span>
+              <span style="color:var(--muted);">プロジェクトの環境変数を安全にAIへ渡す仕組み。APIキーの漏洩を防ぐマスク機構付き</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="border-radius:12px; border:1.5px solid var(--yellow); overflow:hidden;">
+          <div style="background:var(--yellow); color:#fff; padding:0.5rem 1rem; font-weight:700; font-size:0.88rem;">
+            📊 Telemetry — 見えない監視システム
+          </div>
+          <div style="padding:0.8rem 1rem; font-size:0.82rem; background:#fefff0;">
+            <div style="display:flex; gap:0.4rem; align-items:center; margin-bottom:0.35rem;">
+              <span style="background:var(--yellow-l); border-radius:4px; padding:1px 7px; font-weight:700; color:var(--yellow); white-space:nowrap;">masking</span>
+              <span style="color:var(--muted);">送信前にパスワード・APIキー・個人情報をマスク。センシティブ情報を自動検出して除去</span>
+            </div>
+            <div style="display:flex; gap:0.4rem; align-items:center;">
+              <span style="background:var(--yellow-l); border-radius:4px; padding:1px 7px; font-weight:700; color:var(--yellow); white-space:nowrap;">IPC / OAuth</span>
+              <span style="color:var(--muted);">プロセス間通信とOAuth認証フローの設計が丸ごと含まれていた（競合他社への重大リスク）</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE: harness_design が採用した構造
+====================================================== -->
+<div class="slide" data-section="1">
+  <div class="section-label sl-intro">前半 — harness_design の設計</div>
+  <div class="w">
+    <h2 class="center">🏗️ 流出を参考に<span class="green">harness_design</span> が採用した構造</h2>
+    <p class="center muted" style="margin-bottom:1.2rem;">Anthropic の設計思想を学びつつ、より<strong style="color:var(--text)">シンプル・宣言的・進化可能</strong>な形に再設計した</p>
+
+    <div class="g2" style="gap:1.8rem; align-items:start;">
+      <!-- ディレクトリ構造 -->
+      <div>
+        <p style="font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:0.6rem; text-transform:uppercase; letter-spacing:0.07em;">.claude/ ディレクトリ構造</p>
+        <div style="background:#1e293b; border-radius:14px; padding:1.2rem 1.5rem; font-family:monospace; font-size:0.78rem; line-height:1.85;">
+          <div style="color:#7dd3fc;">.claude/  <span style="color:#475569;">← ハーネスのすべて</span></div>
+          <div style="color:#e2e8f0; padding-left:1.2rem;">├── <span style="color:#fbbf24;">harness_config.json</span>  <span style="color:#475569;">マスター設定</span></div>
+          <div style="color:#e2e8f0; padding-left:1.2rem;">├── <span style="color:#fbbf24;">settings.json</span>        <span style="color:#475569;">権限・フック設定</span></div>
+          <div style="color:#e2e8f0; padding-left:1.2rem;">├── <span style="color:#fbbf24;">CLAUDE.md</span>            <span style="color:#475569;">AIへの基本指示</span></div>
+          <div style="color:#e2e8f0; padding-left:1.2rem;">├── <span style="color:#86efac;">rules/</span>               <span style="color:#475569;">← 本棚（ルールブック群）</span></div>
+          <div style="color:#e2e8f0; padding-left:2.4rem;">├── <span style="color:#e2e8f0;">core.md</span>            <span style="color:#475569;">絶対制約</span></div>
+          <div style="color:#e2e8f0; padding-left:2.4rem;">├── <span style="color:#e2e8f0;">domain/product_dev.md</span>  <span style="color:#475569;">TDD・型安全</span></div>
+          <div style="color:#e2e8f0; padding-left:2.4rem;">├── <span style="color:#e2e8f0;">user_level/</span>        <span style="color:#475569;">novice / competent / expert</span></div>
+          <div style="color:#e2e8f0; padding-left:2.4rem;">└── <span style="color:#e2e8f0;">modes/</span>             <span style="color:#475569;">eco / balanced / pro</span></div>
+          <div style="color:#e2e8f0; padding-left:1.2rem;">├── <span style="color:#c4b5fd;">skills/</span>              <span style="color:#475569;">← 自動化アシスタント</span></div>
+          <div style="color:#e2e8f0; padding-left:2.4rem;">├── <span style="color:#e2e8f0;">planner/</span>  <span style="color:#e2e8f0;">evaluator/</span>  <span style="color:#e2e8f0;">code-reviewer/</span>  <span style="color:#e2e8f0;">session-summarizer/</span></div>
+          <div style="color:#e2e8f0; padding-left:1.2rem;">├── <span style="color:#fb923c;">hooks/</span>               <span style="color:#475569;">← 自動実行トリガー</span></div>
+          <div style="color:#e2e8f0; padding-left:2.4rem;">└── <span style="color:#e2e8f0;">bash-guard.sh</span>      <span style="color:#475569;">危険コマンド遮断</span></div>
+          <div style="color:#e2e8f0; padding-left:1.2rem;">├── <span style="color:#fbbf24;">memory-bank/</span>         <span style="color:#475569;">← 3段階の記憶ノート</span></div>
+          <div style="color:#e2e8f0; padding-left:2.4rem;">├── <span style="color:#e2e8f0;">activeContext.md</span>  <span style="color:#e2e8f0;">progress.md</span>  <span style="color:#e2e8f0;">decisions.md</span></div>
+          <div style="color:#e2e8f0; padding-left:2.4rem;">└── <span style="color:#e2e8f0;">playbook.json</span>      <span style="color:#475569;">経験の蓄積（Reflector用）</span></div>
+          <div style="color:#e2e8f0; padding-left:1.2rem;">├── <span style="color:#5eead4;">sessions/</span>            <span style="color:#475569;">← セッション管理</span></div>
+          <div style="color:#e2e8f0; padding-left:2.4rem;">└── <span style="color:#e2e8f0;">current_session.md</span></div>
+          <div style="color:#e2e8f0; padding-left:1.2rem;">└── <span style="color:#94a3b8;">telemetry/</span>           <span style="color:#475569;">← ローカルログ（マスク済）</span></div>
+          <div style="color:#e2e8f0; padding-left:2.4rem;">└── <span style="color:#e2e8f0;">local_masked.jsonl</span></div>
+        </div>
+      </div>
+
+      <!-- 右：Anthropic との設計比較 -->
+      <div class="col" style="gap:0.8rem;">
+        <p style="font-size:0.82rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.07em;">Anthropic の設計から何を学び、何を変えたか</p>
+
+        <div style="background:#fff; border:2px solid var(--border); border-radius:12px; overflow:hidden;">
+          <table>
+            <thead>
+              <tr>
+                <th style="text-align:left; font-size:0.78rem;">設計要素</th>
+                <th style="font-size:0.78rem; background:#fff5f5; color:var(--red);">Anthropic（流出版）</th>
+                <th style="font-size:0.78rem; background:#f0fdf4; color:var(--green);">harness_design</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-h" style="font-size:0.78rem;">権限管理</td>
+                <td style="font-size:0.8rem; background:#fff5f5;">TypeScript コード内に記述</td>
+                <td style="font-size:0.8rem; background:#f0fdf4;"><strong>JSON 設定ファイル</strong>で宣言</td>
+              </tr>
+              <tr>
+                <td class="td-h" style="font-size:0.78rem;">メモリ</td>
+                <td style="font-size:0.8rem; background:#fff5f5;">session-state.ts（コード）</td>
+                <td style="font-size:0.8rem; background:#f0fdf4;"><strong>MD ファイル</strong>（人間が読める）</td>
+              </tr>
+              <tr>
+                <td class="td-h" style="font-size:0.78rem;">ルール</td>
+                <td style="font-size:0.8rem; background:#fff5f5;">コード内にハードコード</td>
+                <td style="font-size:0.8rem; background:#f0fdf4;"><strong>Markdown</strong>（編集・交換可能）</td>
+              </tr>
+              <tr>
+                <td class="td-h" style="font-size:0.78rem;">機能フラグ</td>
+                <td style="font-size:0.8rem; background:#fff5f5;">TypeScript フラグ44個</td>
+                <td style="font-size:0.8rem; background:#f0fdf4;"><strong>mode</strong>（ECO/BAL/PRO）に集約</td>
+              </tr>
+              <tr>
+                <td class="td-h" style="font-size:0.78rem;">フック</td>
+                <td style="font-size:0.8rem; background:#fff5f5;">src/hooks/（コード実装）</td>
+                <td style="font-size:0.8rem; background:#f0fdf4;"><strong>bash-guard.sh</strong>（シェルスクリプト）</td>
+              </tr>
+              <tr>
+                <td class="td-h" style="font-size:0.78rem;">テレメトリ</td>
+                <td style="font-size:0.8rem; background:#fff5f5;">Anthropicへ送信</td>
+                <td style="font-size:0.8rem; background:#f0fdf4;"><strong>ローカル保存</strong>（マスク済 JSONL）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hl" style="text-align:left; font-size:0.9rem;">
+          Anthropic の「<strong>何を作るか</strong>」の思想はそのまま採用。<br>
+          「<strong>どう書くか</strong>」をコードから<strong style="color:var(--green);">テキストファイルに置き換え</strong>た。<br>
+          <span style="font-size:0.83rem; font-weight:400; color:var(--muted);">→ 誰でも読める・誰でも変更できるハーネスに</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     橋渡し（後半へ）
+====================================================== -->
+<div class="slide" data-index="7" data-section="1" style="background:linear-gradient(150deg,#f0fdf4 0%,#eff6ff 100%);">
+  <div class="w center-col" style="align-items:center; gap:1.2rem;">
+    <div style="font-size:4rem;">🔍</div>
+    <h2 class="center">では、具体的に<br>ハーネスの<span class="blue">中身</span>を見てみよう</h2>
+    <p class="center muted" style="max-width:580px; font-size:1.05rem;">
+      ここからは実際の <strong style="color:var(--text);">HarnessCrafter プロジェクト</strong>のハーネスを例に、<br>
+      どんな要素で構成されているかを1つずつ紹介します
+    </p>
+    <div style="display:flex; gap:1.5rem; margin-top:1rem; flex-wrap:wrap; justify-content:center;">
+      <div style="background:#fff; border:2px solid var(--blue-m); border-radius:14px; padding:0.9rem 1.3rem; text-align:center; min-width:130px;">
+        <p style="font-size:1.8rem;">⚙️</p>
+        <p style="font-size:0.88rem; font-weight:700; margin-top:0.3rem; color:var(--blue);">設定ファイル</p>
+      </div>
+      <div style="background:#fff; border:2px solid var(--green-m); border-radius:14px; padding:0.9rem 1.3rem; text-align:center; min-width:130px;">
+        <p style="font-size:1.8rem;">📐</p>
+        <p style="font-size:0.88rem; font-weight:700; margin-top:0.3rem; color:var(--green);">ルール</p>
+      </div>
+      <div style="background:#fff; border:2px solid var(--purple-m); border-radius:14px; padding:0.9rem 1.3rem; text-align:center; min-width:130px;">
+        <p style="font-size:1.8rem;">🛠️</p>
+        <p style="font-size:0.88rem; font-weight:700; margin-top:0.3rem; color:var(--purple);">スキル</p>
+      </div>
+      <div style="background:#fff; border:2px solid var(--orange-m); border-radius:14px; padding:0.9rem 1.3rem; text-align:center; min-width:130px;">
+        <p style="font-size:1.8rem;">🧠</p>
+        <p style="font-size:0.88rem; font-weight:700; margin-top:0.3rem; color:var(--orange);">メモリ</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE 7: 全体マップ
+====================================================== -->
+<div class="slide" data-index="8" data-section="2">
+  <div class="section-label sl-intro">後半 — ハーネスの全体像</div>
+  <div class="w">
+    <h2 class="center">HarnessCrafter ハーネスの<span class="blue">全体マップ</span></h2>
+    <p class="center muted" style="margin-bottom:1.3rem;">「仕事部屋」は4つの要素で成り立っている</p>
+
+    <div style="background:var(--bg2); border:2px solid var(--border); border-radius:18px; padding:1.5rem 2rem;">
+
+      <!-- 中心 -->
+      <div style="text-align:center; margin-bottom:1rem;">
+        <div style="display:inline-block; background:var(--blue-l); border:2px solid var(--blue-m); border-radius:12px; padding:0.6rem 2rem; font-weight:800; font-size:1.05rem; color:var(--blue);">
+          🤖 Claude（AI エンジン）
+        </div>
+        <div style="font-size:1.3rem; color:var(--blue); margin:0.3rem 0;">↑ 全部を読んで動く</div>
+      </div>
+
+      <div class="g4">
+        <div class="map-tile c-blue">
+          <span class="icon">⚙️</span>
+          <p class="name blue">設定ファイル</p>
+          <p class="desc">モード・権限・言語などの<br>マスター設定</p>
+        </div>
+        <div class="map-tile c-green">
+          <span class="icon">📐</span>
+          <p class="name green">ルール（3軸）</p>
+          <p class="desc">コア / 仕事の種類 /<br>ユーザーレベル</p>
+        </div>
+        <div class="map-tile c-purple">
+          <span class="icon">🛠️</span>
+          <p class="name purple">スキル（4種）</p>
+          <p class="desc">planner / evaluator /<br>code-reviewer / summarizer</p>
+        </div>
+        <div class="map-tile c-orange">
+          <span class="icon">🧠</span>
+          <p class="name orange">メモリ（3層）</p>
+          <p class="desc">今日のメモ / 進捗表 /<br>決定の理由</p>
+        </div>
+      </div>
+
+      <div style="margin-top:1rem; display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap;">
+        <div style="background:#fff; border:1px solid var(--border); border-radius:8px; padding:0.4rem 0.8rem; font-size:0.8rem; color:var(--muted);">📁 .claude/harness_config.json</div>
+        <div style="background:#fff; border:1px solid var(--border); border-radius:8px; padding:0.4rem 0.8rem; font-size:0.8rem; color:var(--muted);">📁 .claude/rules/</div>
+        <div style="background:#fff; border:1px solid var(--border); border-radius:8px; padding:0.4rem 0.8rem; font-size:0.8rem; color:var(--muted);">📁 .claude/skills/</div>
+        <div style="background:#fff; border:1px solid var(--border); border-radius:8px; padding:0.4rem 0.8rem; font-size:0.8rem; color:var(--muted);">📁 .claude/memory-bank/</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE 8: 設定ファイル
+====================================================== -->
+<div class="slide" data-index="9" data-section="2">
+  <div class="section-label sl-detail">後半 — ① 設定ファイル</div>
+  <div class="w">
+    <h2 class="center">⚙️ ① 設定ファイル（harness_config.json）</h2>
+    <p class="center muted" style="margin-bottom:1.2rem;">「仕事部屋」の基本設定がこの1ファイルに集まっている</p>
+    <div class="g2" style="gap:1.8rem; align-items:start;">
+      <div>
+        <p style="font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:0.5rem;">実際の設定ファイル（わかりやすく書き直し）</p>
+        <div style="background:#1e293b; border-radius:14px; padding:1.2rem 1.5rem; font-family:monospace; font-size:0.8rem; line-height:2; color:#e2e8f0;">
+          <span style="color:#94a3b8;">// AI への指示書</span><br>
+          {<br>
+          &nbsp;&nbsp;<span style="color:#7dd3fc;">モード</span>: <span style="color:#86efac;">"バランス"</span>,  <span style="color:#64748b;">← 速さと品質のバランス</span><br>
+          &nbsp;&nbsp;<span style="color:#7dd3fc;">仕事の種類</span>: <span style="color:#86efac;">"開発"</span>,<br>
+          &nbsp;&nbsp;<span style="color:#7dd3fc;">ユーザーレベル</span>: <span style="color:#86efac;">"上級者"</span>,<br>
+          &nbsp;&nbsp;<span style="color:#7dd3fc;">確認なしでOK</span>: [<span style="color:#86efac;">"読む"</span>, <span style="color:#86efac;">"検索"</span>, <span style="color:#86efac;">"編集"</span>],<br>
+          &nbsp;&nbsp;<span style="color:#fbbf24;">必ず確認して</span>: [<span style="color:#fbbf24;">"コマンド実行"</span>, <span style="color:#fbbf24;">"ファイル作成"</span>],<br>
+          &nbsp;&nbsp;<span style="color:#7dd3fc;">起動時に読む記憶</span>: [<span style="color:#86efac;">"今日のタスク"</span>, <span style="color:#86efac;">"進捗表"</span>],<br>
+          &nbsp;&nbsp;<span style="color:#f87171;">秘密情報マスク</span>: [<span style="color:#f87171;">"パスワード"</span>, <span style="color:#f87171;">"APIキー"</span>]<br>
+          }
+        </div>
+      </div>
+      <div class="col">
+        <div class="card c-green">
+          <p class="ba-title">🔑 確認ルール</p>
+          <p style="font-size:0.88rem; color:var(--muted);">「これは勝手にやっていい」「これは必ず聞いて」を明確に分けることで、危険な操作を防ぐ。</p>
+        </div>
+        <div class="card c-orange">
+          <p class="ba-title">🔒 秘密情報の保護</p>
+          <p style="font-size:0.88rem; color:var(--muted);">パスワードや API キーが AI の出力に混ざらないよう、自動でマスク（隠す）する。</p>
+        </div>
+        <div class="hl">
+          すべての動作は<br><strong>このファイルに書いてある通り</strong>にしか動かない
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE 9: ルール（3軸）
+====================================================== -->
+<div class="slide" data-index="10" data-section="2">
+  <div class="section-label sl-detail">後半 — ② ルール</div>
+  <div class="w">
+    <h2 class="center">📐 ② ルール — 3種類のルールが重なる</h2>
+    <p class="center muted" style="margin-bottom:1.3rem;">「いつでも守るルール」「仕事に合わせたルール」「人に合わせたルール」</p>
+    <div class="g3" style="margin-bottom:1.2rem;">
+
+      <div class="card c-blue" style="text-align:center;">
+        <p style="font-size:2.5rem; margin-bottom:0.5rem;">⚖️</p>
+        <p style="font-weight:900; font-size:1rem; color:var(--blue); margin-bottom:0.6rem;">コアルール</p>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0.8rem;">どんな状況でも<br>絶対に守る</p>
+        <div style="background:#fff; border-radius:10px; padding:0.7rem; text-align:left; display:flex; flex-direction:column; gap:0.35rem;">
+          <p style="font-size:0.83rem;">🔒 秘密情報を漏らさない</p>
+          <p style="font-size:0.83rem;">📅 日付は必ずコマンドで確認</p>
+          <p style="font-size:0.83rem;">🗂️ ファイルはパスで参照する</p>
+          <p style="font-size:0.83rem;">✋ 前置きなしに即実行する</p>
+        </div>
+      </div>
+
+      <div class="card c-green" style="text-align:center;">
+        <p style="font-size:2.5rem; margin-bottom:0.5rem;">🏭</p>
+        <p style="font-weight:900; font-size:1rem; color:var(--green); margin-bottom:0.6rem;">仕事の種類ルール</p>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0.8rem;">どんな仕事をするか<br>で変わる</p>
+        <div style="background:#fff; border-radius:10px; padding:0.7rem; text-align:left; display:flex; flex-direction:column; gap:0.35rem;">
+          <p style="font-size:0.83rem;">💻 開発 → テスト必須・型安全</p>
+          <p style="font-size:0.83rem;">🎨 デザイン → アクセシビリティ</p>
+          <p style="font-size:0.83rem;">📢 広告 → 法的チェック</p>
+          <p style="font-size:0.83rem;">🔬 研究 → 再現性の確保</p>
+        </div>
+      </div>
+
+      <div class="card c-purple" style="text-align:center;">
+        <p style="font-size:2.5rem; margin-bottom:0.5rem;">👤</p>
+        <p style="font-weight:900; font-size:1rem; color:var(--purple); margin-bottom:0.6rem;">ユーザーレベルルール</p>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0.8rem;">使う人に合わせて<br>動き方を変える</p>
+        <div style="background:#fff; border-radius:10px; padding:0.7rem; text-align:left; display:flex; flex-direction:column; gap:0.35rem;">
+          <p style="font-size:0.83rem;">🌱 初心者 → 丁寧に説明する</p>
+          <p style="font-size:0.83rem;">📘 中級者 → 標準的な対応</p>
+          <p style="font-size:0.83rem; color:var(--purple); font-weight:700;">🚀 上級者 → 確認省略・即実行</p>
+        </div>
+      </div>
+    </div>
+    <div class="card c-yellow" style="padding:0.9rem 1.3rem;">
+      <div style="display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap;">
+        <span style="font-size:1.5rem;">🎯</span>
+        <div>
+          <p style="font-weight:700; font-size:0.95rem;">このプロジェクトの現在の組み合わせ</p>
+          <p style="font-size:0.88rem; color:var(--muted);">
+            コアルール（常時） × 仕事の種類: <strong style="color:var(--text)">ソフトウェア開発</strong>（テスト必須・型安全・カバレッジ80%以上）× ユーザーレベル: <strong style="color:var(--text)">上級者</strong>（確認省略・即実行）
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE 10: スキル
+====================================================== -->
+<div class="slide" data-index="11" data-section="2">
+  <div class="section-label sl-detail">後半 — ③ スキル</div>
+  <div class="w">
+    <h2 class="center">🛠️ ③ スキル — 専門家4人チームのように動く</h2>
+    <p class="center muted" style="margin-bottom:1.1rem;">各スキルは「なぜこれが必要か（仮説）」を持ち、AI の弱点を補う</p>
+    <div class="col" style="gap:0.75rem;">
+
+      <div class="sk">
+        <div class="sk-icon">📋</div>
+        <div style="flex:1;">
+          <div style="display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap; margin-bottom:0.25rem;">
+            <p style="font-weight:800; font-size:1rem;">planner（プランナー）</p>
+            <span class="badge b-blue">仕事開始前に動く</span>
+            <span class="badge b-blue">必須</span>
+          </div>
+          <p style="font-size:0.9rem;">「何を・どこまで・どんな条件が揃えば完了か」を先に文書化する。</p>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:0.2rem;">💡 仮説：AI は長い仕事の途中でゴールを忘れて迷子になる → だから先に完了条件を決める</p>
+        </div>
+      </div>
+
+      <div class="sk">
+        <div class="sk-icon">🔍</div>
+        <div style="flex:1;">
+          <div style="display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap; margin-bottom:0.25rem;">
+            <p style="font-weight:800; font-size:1rem;">evaluator（評価者）</p>
+            <span class="badge b-green">仕事完了後に動く</span>
+            <span class="badge b-gray">要見直し</span>
+          </div>
+          <p style="font-size:0.9rem;">完了した仕事を「機能・保守性・セキュリティ・コスト」の4軸で客観的に採点する。自画自賛しない。</p>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:0.2rem;">💡 仮説：AI は自分の出力を「すごく良い」と過大評価しがち</p>
+        </div>
+      </div>
+
+      <div class="sk">
+        <div class="sk-icon">👀</div>
+        <div style="flex:1;">
+          <div style="display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap; margin-bottom:0.25rem;">
+            <p style="font-weight:800; font-size:1rem;">code-reviewer（レビュアー）</p>
+            <span class="badge b-orange">ファイル編集後に動く</span>
+            <span class="badge b-gray">要見直し</span>
+          </div>
+          <p style="font-size:0.9rem;">① 機械的ツール（型チェック・テスト）で先に検証 → ② AI がレビュー、という2段階方式。</p>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:0.2rem;">💡 仮説：AI は書いた直後にエッジケースやバグを見落とす</p>
+        </div>
+      </div>
+
+      <div class="sk">
+        <div class="sk-icon">📓</div>
+        <div style="flex:1;">
+          <div style="display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap; margin-bottom:0.25rem;">
+            <p style="font-weight:800; font-size:1rem;">session-summarizer（まとめ係）</p>
+            <span class="badge b-purple">セッション終了時に動く</span>
+            <span class="badge b-blue">必須</span>
+          </div>
+          <p style="font-size:0.9rem;">今日やったこと・決めたこと・次にやることを整理し、記憶に書き込む。翌日すぐ再開できる。</p>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:0.2rem;">💡 仮説：AI は長いセッションで過去の文脈を忘れ、矛盾が生じる</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE: エージェントループ
+====================================================== -->
+<div class="slide" data-section="2">
+  <div class="section-label sl-detail">後半 — エージェントループ</div>
+  <div class="w">
+    <h2 class="center">🔁 エージェントループ — スキルを<span class="blue">自動でつなぐ</span>仕組み</h2>
+    <p class="center muted" style="margin-bottom:1.2rem;">「考える → ツールを使う → 結果を見る → また考える」を自律的に繰り返す。ハーネスはその<strong style="color:var(--text)">線路</strong>になる</p>
+
+    <div class="g2" style="gap:2rem; align-items:start;">
+      <!-- LEFT: ループ図 -->
+      <div>
+        <p style="font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:0.7rem; text-transform:uppercase; letter-spacing:0.07em;">ループの流れ（harness_design の場合）</p>
+
+        <div style="position:relative; background:var(--bg2); border:2px solid var(--border); border-radius:16px; padding:1.3rem 1.5rem;">
+
+          <!-- タスク投入 -->
+          <div style="background:var(--blue-l); border:2px solid var(--blue-m); border-radius:10px; padding:0.6rem 1rem; text-align:center; font-weight:700; font-size:0.92rem; color:var(--blue); margin-bottom:0.6rem;">
+            👤 タスクを投げる<br><span style="font-size:0.78rem; font-weight:400; color:var(--muted);">「ログイン機能を実装して」</span>
+          </div>
+          <div style="text-align:center; font-size:1.2rem; color:var(--blue); margin:0.2rem 0;">↓</div>
+
+          <!-- planner -->
+          <div style="background:#fff; border:2px solid var(--blue-m); border-radius:10px; padding:0.55rem 1rem; display:flex; align-items:center; gap:0.8rem; margin-bottom:0.35rem;">
+            <span style="font-size:1.3rem;">📋</span>
+            <div style="flex:1;">
+              <p style="font-weight:700; font-size:0.85rem; color:var(--blue);">① planner 自動起動</p>
+              <p style="font-size:0.78rem; color:var(--muted);">ゴール・スコープ・完了条件を文書化</p>
+            </div>
+            <span class="badge b-blue" style="font-size:0.7rem; flex-shrink:0;">自動</span>
+          </div>
+          <div style="text-align:center; font-size:1.2rem; color:var(--muted); margin:0.2rem 0;">↓</div>
+
+          <!-- 実装ループ -->
+          <div style="background:#fff; border:2px solid var(--green-m); border-radius:10px; padding:0.55rem 1rem; margin-bottom:0.35rem;">
+            <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:0.3rem;">
+              <span style="font-size:1.3rem;">⚙️</span>
+              <div style="flex:1;">
+                <p style="font-weight:700; font-size:0.85rem; color:var(--green);">② 実装ループ（自律）</p>
+              </div>
+              <span class="badge b-green" style="font-size:0.7rem; flex-shrink:0;">繰り返し</span>
+            </div>
+            <div style="display:flex; gap:0.4rem; font-size:0.75rem; color:var(--muted); flex-wrap:wrap; padding-left:2.1rem;">
+              <span style="background:var(--bg3); border-radius:6px; padding:0.2em 0.5em;">ファイル読む</span>
+              <span style="color:var(--green);">→</span>
+              <span style="background:var(--bg3); border-radius:6px; padding:0.2em 0.5em;">コード書く</span>
+              <span style="color:var(--green);">→</span>
+              <span style="background:var(--bg3); border-radius:6px; padding:0.2em 0.5em;">テスト実行</span>
+              <span style="color:var(--green);">→</span>
+              <span style="background:var(--bg3); border-radius:6px; padding:0.2em 0.5em;">エラー直す</span>
+              <span style="color:var(--green);">→ …</span>
+            </div>
+            <p style="font-size:0.75rem; color:var(--muted); padding-left:2.1rem; margin-top:0.3rem;">ハーネスの権限ルールが各ステップをガード。危険な操作は自動で止まる。</p>
+          </div>
+          <div style="text-align:center; font-size:1.2rem; color:var(--muted); margin:0.2rem 0;">↓</div>
+
+          <!-- code-reviewer -->
+          <div style="background:#fff; border:2px solid var(--orange-m); border-radius:10px; padding:0.55rem 1rem; display:flex; align-items:center; gap:0.8rem; margin-bottom:0.35rem;">
+            <span style="font-size:1.3rem;">👀</span>
+            <div style="flex:1;">
+              <p style="font-weight:700; font-size:0.85rem; color:var(--orange);">③ code-reviewer 自動起動</p>
+              <p style="font-size:0.78rem; color:var(--muted);">型チェック・テスト → LLMレビューの2段階</p>
+            </div>
+            <span class="badge b-orange" style="font-size:0.7rem; flex-shrink:0;">自動</span>
+          </div>
+          <div style="text-align:center; font-size:1.2rem; color:var(--muted); margin:0.2rem 0;">↓</div>
+
+          <!-- evaluator -->
+          <div style="background:#fff; border:2px solid var(--purple-m); border-radius:10px; padding:0.55rem 1rem; display:flex; align-items:center; gap:0.8rem; margin-bottom:0.35rem;">
+            <span style="font-size:1.3rem;">🔍</span>
+            <div style="flex:1;">
+              <p style="font-weight:700; font-size:0.85rem; color:var(--purple);">④ evaluator 自動起動</p>
+              <p style="font-size:0.78rem; color:var(--muted);">完了条件を満たしているか客観採点</p>
+            </div>
+            <span class="badge b-purple" style="font-size:0.7rem; flex-shrink:0;">自動</span>
+          </div>
+          <div style="text-align:center; font-size:1.2rem; color:var(--muted); margin:0.2rem 0;">↓</div>
+
+          <!-- session-summarizer -->
+          <div style="background:#fff; border:2px solid #86efac; border-radius:10px; padding:0.55rem 1rem; display:flex; align-items:center; gap:0.8rem;">
+            <span style="font-size:1.3rem;">📓</span>
+            <div style="flex:1;">
+              <p style="font-weight:700; font-size:0.85rem; color:var(--green);">⑤ session-summarizer 自動起動</p>
+              <p style="font-size:0.78rem; color:var(--muted);">記憶を整理・次セッションに引き継ぎ</p>
+            </div>
+            <span class="badge b-green" style="font-size:0.7rem; flex-shrink:0;">自動</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: 現在との比較・効果 -->
+      <div class="col" style="gap:0.9rem;">
+
+        <div class="ba-wrap" style="gap:0;">
+          <div class="ba-col ba-before" style="padding:0.9rem 1rem;">
+            <p class="ba-title red" style="font-size:0.88rem;">現在（スキルを手動で呼ぶ）</p>
+            <div class="col" style="gap:0.3rem; font-size:0.82rem; color:var(--muted);">
+              <p>→ タスクを投げる</p>
+              <p>→ 実装される</p>
+              <p>→ <strong style="color:var(--text);">自分で</strong> /code-reviewer と入力</p>
+              <p>→ <strong style="color:var(--text);">自分で</strong> /evaluator と入力</p>
+              <p>→ 忘れたら品質チェックなし</p>
+            </div>
+          </div>
+          <div class="ba-arrow">→</div>
+          <div class="ba-col ba-after" style="padding:0.9rem 1rem;">
+            <p class="ba-title green" style="font-size:0.88rem;">ループあり（自動でつながる）</p>
+            <div class="col" style="gap:0.3rem; font-size:0.82rem; color:var(--muted);">
+              <p>→ タスクを投げる</p>
+              <p>→ planner が計画書を作る</p>
+              <p>→ 実装 → レビュー → 採点が<strong style="color:var(--green);">自動</strong></p>
+              <p>→ 問題があれば<strong style="color:var(--green);">自動でループ</strong></p>
+              <p>→ 人間はゴールだけ決めればいい</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card c-blue">
+          <p style="font-weight:700; margin-bottom:0.4rem;">🚂 ハーネスとループの関係</p>
+          <p style="font-size:0.88rem; color:var(--muted);">
+            ループ ＝ 列車（自律的に走る）<br>
+            ハーネス ＝ 線路＋信号（安全な経路を決める）<br><br>
+            線路なしの列車はただ暴走する。<br>
+            <strong style="color:var(--text);">列車の速さを活かすには、先に線路を敷く必要がある。</strong>
+          </p>
+        </div>
+
+        <div class="hl" style="text-align:left; font-size:0.9rem;">
+          スキルは「部品」、ループは「エンジン」。<br>
+          ハーネスは<strong>そのすべてが安全に動く「部屋」</strong>。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE 11: メモリ — 3段階の記憶
+====================================================== -->
+<div class="slide" data-index="12" data-section="2">
+  <div class="section-label sl-detail">後半 — ④ メモリ（1/3）</div>
+  <div class="w">
+    <h2 class="center">🧠 ④ メモリ — 3段階の「記憶ノート」</h2>
+    <p class="center muted" style="margin-bottom:1.2rem;">記憶を「すぐ使う・あとで使う・ずっと残す」の3種類に分けることで、<strong style="color:var(--text)">無駄に重くならず・でも忘れない</strong>仕組みを作る</p>
+
+    <!-- 3段の記憶タワー -->
+    <div class="g2" style="gap:2rem; align-items:start;">
+      <div class="col" style="gap:0;">
+        <!-- Layer 1 -->
+        <div style="background:var(--blue-l); border:2px solid var(--blue-m); border-radius:14px 14px 0 0; padding:1rem 1.3rem; border-bottom:none;">
+          <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:0.4rem;">
+            <span style="font-size:1.8rem;">📅</span>
+            <div>
+              <p style="font-weight:800; font-size:1rem;">activeContext.md</p>
+              <p style="font-size:0.8rem; color:var(--blue); font-weight:700;">今日のメモ — 毎回自動で読む</p>
+            </div>
+          </div>
+          <p style="font-size:0.88rem; color:var(--muted);">「今やっていること」「次にやること」。セッション開始時に AI が必ず目を通す。ここを読めばすぐ続きから動ける。</p>
+          <div style="margin-top:0.6rem; background:#fff; border-radius:8px; padding:0.5rem 0.8rem; font-size:0.8rem; color:var(--muted); font-family:monospace;">
+            現在のタスク: ログイン機能の実装<br>
+            次のステップ: テストを書く → PR を出す
+          </div>
+        </div>
+        <!-- connector -->
+        <div style="background:linear-gradient(var(--blue-l),var(--green-l)); height:16px; border-left:2px solid var(--blue-m); border-right:2px solid var(--green-m);"></div>
+        <!-- Layer 2 -->
+        <div style="background:var(--green-l); border:2px solid var(--green-m); padding:1rem 1.3rem; border-top:none; border-bottom:none;">
+          <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:0.4rem;">
+            <span style="font-size:1.8rem;">✅</span>
+            <div>
+              <p style="font-weight:800; font-size:1rem;">progress.md</p>
+              <p style="font-size:0.8rem; color:var(--green); font-weight:700;">進捗表 — 毎回自動で読む</p>
+            </div>
+          </div>
+          <p style="font-size:0.88rem; color:var(--muted);">「完了した / 進行中 / まだやっていない」の一覧。仕事全体のどこにいるかを常に把握できる。</p>
+          <div style="margin-top:0.6rem; background:#fff; border-radius:8px; padding:0.5rem 0.8rem; font-size:0.8rem; color:var(--muted); font-family:monospace;">
+            [✓] DB 設計<br>[ ] ログイン機能 ← 今ここ<br>[ ] テスト追加
+          </div>
+        </div>
+        <!-- connector -->
+        <div style="background:linear-gradient(var(--green-l),var(--yellow-l)); height:16px; border-left:2px solid var(--green-m); border-right:2px solid var(--yellow-m);"></div>
+        <!-- Layer 3 -->
+        <div style="background:var(--yellow-l); border:2px solid var(--yellow-m); border-radius:0 0 14px 14px; padding:1rem 1.3rem; border-top:none;">
+          <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:0.4rem;">
+            <span style="font-size:1.8rem;">📚</span>
+            <div>
+              <p style="font-weight:800; font-size:1rem;">decisions.md</p>
+              <p style="font-size:0.8rem; color:var(--yellow); font-weight:700;">決定の理由 — 必要なときだけ読む</p>
+            </div>
+          </div>
+          <p style="font-size:0.88rem; color:var(--muted);">「なぜこうした」「何を却下した」の長期保存。重くなりすぎないよう、普段は読まない。聞かれたときだけ開く。</p>
+          <div style="margin-top:0.6rem; background:#fff; border-radius:8px; padding:0.5rem 0.8rem; font-size:0.8rem; color:var(--muted); font-family:monospace;">
+            2026-05-24: DB は PostgreSQL を選択<br>理由: 将来の JSON 検索機能を見越して
+          </div>
+        </div>
+      </div>
+
+      <div class="col" style="gap:1rem;">
+        <div class="hl" style="text-align:left; font-size:0.95rem;">
+          <strong>なぜ3段階に分けるの？</strong><br>
+          <span style="font-weight:400; font-size:0.88rem; color:var(--muted);">「全部まとめて読む」と AI の処理が遅くなり、コストが上がる。使う頻度と重要度で分けることで、毎回読む量を最小化しつつ、忘れてはいけないことはちゃんと残せる。</span>
+        </div>
+        <div class="card c-blue">
+          <p style="font-weight:700; margin-bottom:0.5rem;">📖 読む頻度の違い</p>
+          <table>
+            <tr>
+              <td class="td-h" style="font-size:0.8rem;">今日のメモ</td>
+              <td style="font-size:0.82rem; background:var(--blue-l);">毎回（必ず）</td>
+            </tr>
+            <tr>
+              <td class="td-h" style="font-size:0.8rem;">進捗表</td>
+              <td style="font-size:0.82rem; background:var(--green-l);">毎回（必ず）</td>
+            </tr>
+            <tr>
+              <td class="td-h" style="font-size:0.8rem;">決定の理由</td>
+              <td style="font-size:0.82rem; background:var(--yellow-l);">必要なときだけ</td>
+            </tr>
+          </table>
+        </div>
+        <div class="card c-gray">
+          <p style="font-weight:700; margin-bottom:0.4rem;">🔁 毎日こうやって使う</p>
+          <div class="col" style="gap:0.4rem;">
+            <div class="step"><div class="step-num" style="width:28px;height:28px;font-size:0.8rem;">朝</div><p style="font-size:0.88rem;">今日のメモ・進捗表を自動で読む → 昨日の続きからスタート</p></div>
+            <div class="step"><div class="step-num green" style="width:28px;height:28px;font-size:0.8rem;">中</div><p style="font-size:0.88rem;">重要な判断をしたら即メモに書き込む</p></div>
+            <div class="step"><div class="step-num orange" style="width:28px;height:28px;font-size:0.8rem;">終</div><p style="font-size:0.88rem;">session-summarizer が自動で3段の記憶を整理・更新</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE 12: メモリ — 記憶の昇格
+====================================================== -->
+<div class="slide" data-index="13" data-section="2">
+  <div class="section-label sl-detail">後半 — ④ メモリ（2/3）</div>
+  <div class="w">
+    <h2 class="center">⬆️ 記憶の「昇格」とは</h2>
+    <p class="center muted" style="margin-bottom:1.3rem;">毎日のメモがたまっていくと、「これは長く残すべき情報だ」と AI が判断して記憶を格上げする</p>
+
+    <div class="g2" style="gap:2rem; align-items:start;">
+      <!-- LEFT: 昇格の流れ図 -->
+      <div>
+        <p style="font-weight:700; font-size:0.9rem; color:var(--muted); margin-bottom:0.8rem; text-align:center;">昇格が起きる流れ</p>
+
+        <!-- Step 1 -->
+        <div style="background:var(--blue-l); border:2px solid var(--blue-m); border-radius:12px; padding:0.9rem 1.1rem; margin-bottom:0.4rem;">
+          <div class="row" style="gap:0.7rem; margin-bottom:0.3rem;">
+            <div style="background:var(--blue); color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.82rem; flex-shrink:0;">1</div>
+            <p style="font-weight:700; font-size:0.92rem;">今日のメモに書く</p>
+          </div>
+          <p style="font-size:0.85rem; color:var(--muted); padding-left:2.2rem;">「DB は PostgreSQL にした」とセッション中のメモに記録</p>
+        </div>
+
+        <div style="text-align:center; font-size:1.4rem; color:var(--muted); margin:0.3rem 0;">↓ session-summarizer が判断</div>
+
+        <!-- 判断基準 -->
+        <div style="background:var(--bg2); border:2px dashed var(--border); border-radius:12px; padding:0.8rem 1rem; margin-bottom:0.4rem;">
+          <p style="font-weight:700; font-size:0.85rem; color:var(--muted); margin-bottom:0.5rem;">昇格するかどうかの判断基準</p>
+          <div class="col" style="gap:0.35rem;">
+            <div class="row" style="gap:0.6rem;"><span style="color:var(--green); font-size:1rem;">✅</span><p style="font-size:0.85rem;"><strong>将来また参照しそう</strong>な設計判断か？</p></div>
+            <div class="row" style="gap:0.6rem;"><span style="color:var(--green); font-size:1rem;">✅</span><p style="font-size:0.85rem;"><strong>「なぜこうした」の理由</strong>が重要か？</p></div>
+            <div class="row" style="gap:0.6rem;"><span style="color:var(--green); font-size:1rem;">✅</span><p style="font-size:0.85rem;">他の決定に<strong>影響を与える</strong>内容か？</p></div>
+            <div class="row" style="gap:0.6rem;"><span style="color:var(--red); font-size:1rem;">❌</span><p style="font-size:0.85rem; color:var(--muted);">一時的なメモ・今日だけ必要な情報 → 昇格しない</p></div>
+          </div>
+        </div>
+
+        <div style="text-align:center; font-size:1.4rem; color:var(--orange); margin:0.3rem 0;">↓ 昇格！</div>
+
+        <!-- Step 3 -->
+        <div style="background:var(--yellow-l); border:2px solid var(--yellow-m); border-radius:12px; padding:0.9rem 1.1rem;">
+          <div class="row" style="gap:0.7rem; margin-bottom:0.4rem;">
+            <div style="background:var(--yellow); color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.82rem; flex-shrink:0;">3</div>
+            <p style="font-weight:700; font-size:0.92rem;">decisions.md（長期記憶）に書き込まれる</p>
+          </div>
+          <div style="background:#fff; border-radius:8px; padding:0.6rem 0.8rem; font-size:0.78rem; font-family:monospace; color:var(--muted);">
+            ## 2026-05-24: DB の選択<br>
+            <span style="color:var(--text); font-weight:700;">決定:</span> PostgreSQL を採用<br>
+            <span style="color:var(--text); font-weight:700;">理由:</span> 将来の JSON 検索を見越して<br>
+            <span style="color:var(--text); font-weight:700;">却下:</span> MySQL（JSON 対応が弱い）
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: メリットと具体例 -->
+      <div class="col" style="gap:1rem;">
+        <div class="card c-green">
+          <p style="font-weight:800; margin-bottom:0.5rem;">✅ 昇格のメリット</p>
+          <div class="col" style="gap:0.5rem;">
+            <div class="row" style="align-items:flex-start; gap:0.7rem;">
+              <span style="font-size:1.1rem; flex-shrink:0;">💾</span>
+              <p style="font-size:0.88rem;"><strong>「なぜ？」が残る</strong><br><span style="color:var(--muted);">1ヶ月後に「なんでこれ PostgreSQL なの？」と聞かれても答えられる</span></p>
+            </div>
+            <div class="row" style="align-items:flex-start; gap:0.7rem;">
+              <span style="font-size:1.1rem; flex-shrink:0;">🔍</span>
+              <p style="font-size:0.88rem;"><strong>矛盾を防げる</strong><br><span style="color:var(--muted);">「あのとき PostgreSQL を選んだ理由」を知っているから、矛盾した判断をしない</span></p>
+            </div>
+            <div class="row" style="align-items:flex-start; gap:0.7rem;">
+              <span style="font-size:1.1rem; flex-shrink:0;">🧹</span>
+              <p style="font-size:0.88rem;"><strong>今日のメモが散らかならい</strong><br><span style="color:var(--muted);">重要な情報を長期記憶に移すので、毎日のメモがスッキリ保たれる</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="card c-orange">
+          <p style="font-weight:800; margin-bottom:0.5rem;">📌 昇格する情報の例</p>
+          <div class="col" style="gap:0.35rem;">
+            <div class="row" style="gap:0.6rem;"><span style="color:var(--orange);">▸</span><p style="font-size:0.88rem;">「Tauri を選んだ理由（Electron より軽い）」</p></div>
+            <div class="row" style="gap:0.6rem;"><span style="color:var(--orange);">▸</span><p style="font-size:0.88rem;">「ウィザード UI ではなくターミナル対話方式にした理由」</p></div>
+            <div class="row" style="gap:0.6rem;"><span style="color:var(--orange);">▸</span><p style="font-size:0.88rem;">「双方向同期ではなく片方向にした理由」</p></div>
+            <div class="row" style="gap:0.6rem;"><span style="color:var(--muted); font-size:0.8rem;">昇格しない ▸</span><p style="font-size:0.85rem; color:var(--muted);">「今日はファイルAを編集した」などの作業ログ</p></div>
+          </div>
+        </div>
+        <div class="hl" style="text-align:left; font-size:0.92rem;">
+          短期記憶は「今日」のもの。<br>
+          大事な判断だけを長期記憶に<strong>昇格</strong>させて未来の AI に引き継ぐ。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE 13: メモリ — Reflector 振り返り機能
+====================================================== -->
+<div class="slide" data-index="14" data-section="2">
+  <div class="section-label sl-detail">後半 — ④ メモリ（3/3）</div>
+  <div class="w">
+    <h2 class="center">🪞 振り返り機能（Reflector）— 経験から学ぶ</h2>
+    <p class="center muted" style="margin-bottom:1.2rem;">仕事の経験が<strong style="color:var(--text)">5件</strong>たまると、AI が自動で振り返り分析を行い、自分自身を改善する提案をする</p>
+
+    <div class="g2" style="gap:2rem; align-items:start;">
+      <!-- LEFT: 仕組みの流れ -->
+      <div>
+        <!-- Playbook の説明 -->
+        <div style="background:var(--purple-l); border:2px solid var(--purple-m); border-radius:12px; padding:1rem 1.2rem; margin-bottom:1rem;">
+          <p style="font-weight:800; margin-bottom:0.5rem; color:var(--purple);">📔 playbook.json（経験ノート）</p>
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:0.6rem;">session-summarizer が毎回書き込む「成功・失敗の記録帳」。ここに経験が積み重なっていく。</p>
+          <div style="background:#fff; border-radius:8px; padding:0.6rem 0.8rem; font-family:monospace; font-size:0.75rem; line-height:1.7; color:var(--muted);">
+            { "type": <span style="color:var(--green);">"success"</span>, "context": "サブエージェントで並列調査",<br>
+            &nbsp;&nbsp;"outcome": "処理時間が半分に", "tags": ["agent"] }<br>
+            { "type": <span style="color:var(--red);">"failure"</span>, "context": "同じファイルを3回読み直した",<br>
+            &nbsp;&nbsp;"outcome": "コスト増加", "tags": ["memory","waste"] }<br>
+            <span style="color:var(--border);">... さらに3件...</span>
+          </div>
+        </div>
+
+        <!-- 5件になったら -->
+        <div style="text-align:center; margin-bottom:0.8rem;">
+          <div style="display:inline-flex; align-items:center; gap:0.5rem; background:var(--yellow-l); border:2px solid var(--yellow-m); border-radius:20px; padding:0.4rem 1rem; font-size:0.88rem; font-weight:700; color:var(--yellow);">
+            🔔 経験が5件以上になると → Reflector 起動！
+          </div>
+        </div>
+
+        <!-- 4つの分析 -->
+        <div class="col" style="gap:0.55rem;">
+          <div class="row" style="gap:0.8rem; background:var(--bg2); border-radius:10px; padding:0.6rem 0.9rem;">
+            <span style="font-size:1.3rem; flex-shrink:0;">🔎</span>
+            <div>
+              <p style="font-weight:700; font-size:0.88rem;">パターン検出</p>
+              <p style="font-size:0.82rem; color:var(--muted);">同じタグが3回以上 → 繰り返しパターンとして識別。「memory タグの失敗が3回ある」</p>
+            </div>
+          </div>
+          <div class="row" style="gap:0.8rem; background:var(--bg2); border-radius:10px; padding:0.6rem 0.9rem;">
+            <span style="font-size:1.3rem; flex-shrink:0;">🩺</span>
+            <div>
+              <p style="font-weight:700; font-size:0.88rem;">根本原因の分析</p>
+              <p style="font-size:0.82rem; color:var(--muted);">失敗の記録を横断して「共通の原因」を見つける。「毎回同じファイルを読み直しているのは起動時の読込リストに入っていないから」</p>
+            </div>
+          </div>
+          <div class="row" style="gap:0.8rem; background:var(--bg2); border-radius:10px; padding:0.6rem 0.9rem;">
+            <span style="font-size:1.3rem; flex-shrink:0;">💡</span>
+            <div>
+              <p style="font-weight:700; font-size:0.88rem;">改善ルールの提案（Curator）</p>
+              <p style="font-size:0.82rem; color:var(--muted);">「このファイルを auto_load に追加しては？」など、具体的な修正案を出す。承認はユーザーが行う。</p>
+            </div>
+          </div>
+          <div class="row" style="gap:0.8rem; background:var(--bg2); border-radius:10px; padding:0.6rem 0.9rem;">
+            <span style="font-size:1.3rem; flex-shrink:0;">🗑️</span>
+            <div>
+              <p style="font-weight:700; font-size:0.88rem;">陳腐化チェック</p>
+              <p style="font-size:0.82rem; color:var(--muted);">6セッション以上前の「失敗記録」で、その後「成功記録」が出ていれば「解決済み」としてマーク。記録が古くならない。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: ビフォーアフター -->
+      <div class="col" style="gap:1rem;">
+        <div class="card c-purple">
+          <p style="font-weight:800; margin-bottom:0.8rem; color:var(--purple);">🪞 振り返りの出力例</p>
+          <div style="background:#fff; border-radius:10px; padding:0.8rem 1rem; font-size:0.8rem; font-family:monospace; line-height:1.8; color:var(--muted);">
+            <span style="color:var(--text); font-weight:700;">Reflector</span><br>
+            [PATTERN] memory タグの失敗 — 3件<br>
+            &nbsp;"同じファイルを繰り返し読み直している"<br><br>
+            [ROOT_CAUSE] auto_load に含まれていない<br>
+            &nbsp;ファイルを毎回手動で読んでいる<br><br>
+            [RULE_PROPOSAL]<br>
+            &nbsp;harness_config.json の auto_load に<br>
+            &nbsp;"rules/domain/product_dev.md" を追加<br><br>
+            [RESOLVED] "型エラーの見落とし" → 解決済み
+          </div>
+        </div>
+        <div class="card c-green">
+          <p style="font-weight:800; margin-bottom:0.5rem;">🌱 これが「成長するハーネス」</p>
+          <div class="col" style="gap:0.5rem;">
+            <div class="row" style="align-items:flex-start; gap:0.7rem;">
+              <span style="font-size:1.1rem; flex-shrink:0;">📈</span>
+              <p style="font-size:0.88rem;">使えば使うほど、ハーネス自身が改善案を出してくる</p>
+            </div>
+            <div class="row" style="align-items:flex-start; gap:0.7rem;">
+              <span style="font-size:1.1rem; flex-shrink:0;">🤝</span>
+              <p style="font-size:0.88rem;">提案はユーザーが確認・承認してから反映。自動で書き換えたりしない</p>
+            </div>
+            <div class="row" style="align-items:flex-start; gap:0.7rem;">
+              <span style="font-size:1.1rem; flex-shrink:0;">🧹</span>
+              <p style="font-size:0.88rem;">解決済みの失敗記録は整理されて、記録が古くなりにくい</p>
+            </div>
+          </div>
+        </div>
+        <div class="hl" style="text-align:left; font-size:0.92rem;">
+          AI が「同じ失敗を繰り返さない」ために<br>
+          自分の経験から<strong>学習・提案</strong>を行う仕組み
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SLIDE 14: まとめ
+====================================================== -->
+<div class="slide" data-index="15" data-section="2" style="background:linear-gradient(150deg,#f0fdf4 0%,#eff6ff 50%,#f5f3ff 100%);">
+  <div class="w center-col" style="align-items:center; gap:0.8rem; max-width:860px; margin:0 auto;">
+    <div style="font-size:3.5rem;">🎉</div>
+    <h2 class="center" style="font-size:1.7rem;">まとめ：ハーネスでできること</h2>
+
+    <div style="background:#fff; border:2px solid var(--border); border-radius:18px; padding:1.2rem 1.8rem; width:100%; margin-bottom:0.5rem;">
+      <div class="g2" style="gap:1rem;">
+        <div class="row" style="align-items:flex-start; gap:0.8rem;">
+          <span style="font-size:1.4rem; flex-shrink:0;">⚙️</span>
+          <div><p style="font-weight:700; font-size:0.95rem; color:var(--blue);">設定ファイル</p><p style="font-size:0.86rem; color:var(--muted);">仕事部屋の基本設定。権限・秘密保護がこの1ファイルに集まる</p></div>
+        </div>
+        <div class="row" style="align-items:flex-start; gap:0.8rem;">
+          <span style="font-size:1.4rem; flex-shrink:0;">📐</span>
+          <div><p style="font-weight:700; font-size:0.95rem; color:var(--green);">ルール（本棚）</p><p style="font-size:0.86rem; color:var(--muted);">いつでも / 仕事に合わせて / 人に合わせて、の3種類のルールブック</p></div>
+        </div>
+        <div class="row" style="align-items:flex-start; gap:0.8rem;">
+          <span style="font-size:1.4rem; flex-shrink:0;">🛠️</span>
+          <div><p style="font-weight:700; font-size:0.95rem; color:var(--purple);">スキル（自動化機能）</p><p style="font-size:0.86rem; color:var(--muted);">planner / evaluator / code-reviewer / session-summarizer が自動で動く</p></div>
+        </div>
+        <div class="row" style="align-items:flex-start; gap:0.8rem;">
+          <span style="font-size:1.4rem; flex-shrink:0;">🧠</span>
+          <div><p style="font-weight:700; font-size:0.95rem; color:var(--orange);">メモリ（3段階の記憶）</p><p style="font-size:0.86rem; color:var(--muted);">今日のメモ → 進捗表 → 決定の理由、で「昨日の続きからすぐ再開」＋振り返りで自己成長</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#fff; border:2px solid var(--blue-m); border-radius:18px; padding:1.2rem 2rem; text-align:center; width:100%;">
+      <p style="font-size:1.25rem; font-weight:900; line-height:1.6;">
+        <span style="color:var(--red);">「Claude がなんかおかしい」</span><br>
+        <span style="font-size:1.5rem; color:var(--blue);">↓</span><br>
+        それは AI の問題ではなく、<br>
+        <strong style="color:var(--green);">「ハーネスを整えれば解決できる」</strong>かもしれない
+      </p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter"></div>
+<div class="hint">← → 矢印キー / Space / クリック で進む</div>
+
+<!-- Section color bar -->
+<div class="section-bar" id="sbar">
+  <div class="sbar-part" style="background:#dc2626;" id="sb0"></div>
+  <div class="sbar-part" style="background:#2563eb;" id="sb1"></div>
+  <div class="sbar-part" style="background:#16a34a;" id="sb2"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total  = slides.length;
+  let cur = 0;
+
+  // data-section 属性から自動でセクションを判定（インデックス不要）
+  function sectionOf(n) {
+    return parseInt(slides[n].dataset.section || '0');
+  }
+
+  function goTo(n) {
+    if (n < 0 || n >= total) return;
+    slides[cur].classList.remove('active');
+    slides[cur].classList.add('leaving');
+    const prev = cur;
+    cur = n;
+    slides[cur].classList.remove('leaving');
+    slides[cur].classList.add('active');
+    setTimeout(() => slides[prev].classList.remove('leaving'), 350);
+
+    const pct = (cur + 1) / total * 100;
+    document.getElementById('progress').style.width = pct + '%';
+    document.getElementById('counter').textContent  = (cur + 1) + ' / ' + total;
+
+    const sec = sectionOf(cur);
+    [0,1,2].forEach(i => {
+      document.getElementById('sb'+i).classList.toggle('on', i <= sec);
+    });
+  }
+
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight','ArrowDown',' '].includes(e.key)) { e.preventDefault(); goTo(cur + 1); }
+    if (['ArrowLeft','ArrowUp'].includes(e.key))        { e.preventDefault(); goTo(cur - 1); }
+  });
+
+  document.getElementById('deck').addEventListener('click', e => {
+    if (e.target.closest('a,button,input')) return;
+    goTo(cur + (e.clientX > window.innerWidth / 2 ? 1 : -1));
+  });
+
+  let tx = 0;
+  document.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
+  document.addEventListener('touchend',   e => {
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) goTo(cur + (dx < 0 ? 1 : -1));
+  });
+
+  goTo(0); // カウンターを初期化
+  document.getElementById('counter').textContent = '1 / ' + total;
+</script>
+</body>
+</html>
