@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI講座づくりの記録</title>
+<style>
+/* VOICE: 落ち着いた社内メモ。結論が先、決定事項と未決事項がひと目でわかる
+   IDEA: 打ち合わせの議事録ノート
+   PICTURE: 依頼の変遷を一本の時系列で見せる
+   COLOUR and TYPE: 白地に黒、北海道の空色を1色だけ差す。Noto Sans JP
+   LAYOUT: 1段組み、見出しで要点を言い切る、表は罫線で */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161d);--ink:light-dark(#1b2533,#e6edf4);--mute:light-dark(#5d6b7c,#9fb0c2);--line:light-dark(#d9e2ea,#2a3644);--acc:light-dark(#1d6fb8,#7cc0ef);--soft:light-dark(#f2f7fc,#16202b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-size:24px;line-height:1.35;margin:48px 0 14px;padding-top:18px;border-top:3px solid var(--ink)}
+h3{font-size:18px;margin:24px 0 8px}
+p,li{margin:0 0 8px}
+.meta{color:var(--mute);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:22px 0 0;font-size:14px}
+.nav a{color:var(--acc)}
+.box{background:var(--soft);border-left:4px solid var(--acc);padding:16px 20px;margin:18px 0}
+.box p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink)}
+ol.tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+ol.tl li{position:relative;padding:0 0 14px 22px}
+ol.tl li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+ol.tl b{display:block}
+a{color:var(--acc);overflow-wrap:anywhere}
+code{background:var(--soft);padding:1px 5px;border-radius:4px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<h1>AI講座づくりの記録</h1>
+<p class="meta">ブルーツーリズム北海道 社内AI講座（45分）｜Claude Codeとの打ち合わせ内容のまとめ｜2026年12月1日〜3日</p>
+<div class="nav"><a href="#result">成果物</a><a href="#req">要件</a><a href="#history">依頼の変遷</a><a href="#structure">最終構成</a><a href="#facts">調べた情報</a><a href="#todo">残っている作業</a></div>
+
+<div class="box">
+<p><b>結論：</b>44枚のスライド（本編29枚、補足10枚、表紙・目次・章扉5枚）と配布用PDFが完成しています。デモ動画の差し込み、例文の担当業務の記入、講座直前の仕様確認が残っています。</p>
+</div>
+
+<h2 id="result">成果物と、パソコンでの開き方</h2>
+<table class="stack">
+<thead><tr><th>もの</th><th>開き方</th></tr></thead>
+<tr><td>スライド（発表用）</td><td><a href="https://claude.ai/artifact/FGASb9ZoAhmVqo7LLwvFgY">claude.aiのスライドのページ</a>。←→キーでページ送り。今は自分だけが見られる設定</td></tr>
+<tr><td>この記録</td><td>このページ。共有したいときは、ページ上の共有ボタンから設定する</td></tr>
+<tr><td>ファイル</td><td><code>index.html</code>（スライド）、<code>AI講座_配布資料.pdf</code>（44ページ）、<code>session-notes.html</code>（この記録）。チャットからダウンロードできる</td></tr>
+<tr><td>会話そのもの</td><td>同じアカウントでclaude.ai（Claude Code）またはClaudeデスクトップアプリを開き、このセッションを選ぶと、会話の続きができる<br><a href="https://claude.ai/code/session_01RR1dxKVs4TPTeUwPgCH4Kp">セッションを開く</a></td></tr>
+<tr><td>GitHub</td><td>未保存。ClaudeのGitHubアクセスがないため、プッシュが403で失敗している。<a href="https://claude.ai/connect-github">claude.ai/connect-github</a> で連携すれば保存できる</td></tr>
+</table>
+
+<h2 id="req">講座の要件</h2>
+<table class="stack">
+<thead><tr><th>項目</th><th>内容</th></tr></thead>
+<tr><td>受講者</td><td>ブルーツーリズム北海道の社員。AIはほぼ初心者</td></tr>
+<tr><td>普段の使い方</td><td>無料版ChatGPTで、PDFの読み取りや、Word・Excel・PDFの作成まで使っている。GeminiやCanva AIを使っている人もいる</td></tr>
+<tr><td>知らないこと</td><td>AIがパソコンを操作して、自分で作業を進められるという考え方</td></tr>
+<tr><td>前半（概念）</td><td>AIがなぜ間違うのか。どこまで自律的に動けるか。プロンプト → コンテキスト → ハーネス → ループの進化。AIの作業机（コンテキスト）</td></tr>
+<tr><td>後半（実務）</td><td>向いている仕事。道具の使い分け。無料版ChatGPTのコツ（毎回指示しなくて済む工夫、新しいチャットにすべき時、上限と自動圧縮への向き合い方、上限に当たりにくい使い方）</td></tr>
+<tr><td>やんわり伝えること</td><td>手でやった方が早いことまでAIに頼んで、かえって遅くなっている</td></tr>
+<tr><td>進め方</td><td>45分。質問が出るので詰め込みすぎない。スライドは配布するので、話す部分（本編）と、あとで読む補足を分け、補足は章の途中に入れる。目次を付ける</td></tr>
+</table>
+
+<h2 id="history">依頼の変遷</h2>
+<ol class="tl">
+<li><b>最初の依頼</b>ChatGPT無料版とAIエージェントの違い、自律性、プロンプト〜ループの進化を伝える構成を考える。密度はほどほどに</li>
+<li><b>AIが間違う理由と、向いている仕事を追加</b>高度な内容は概念として、実務の部分は無料版ChatGPTで使えるコツに絞る</li>
+<li><b>社員はファイル作成まで使っている</b>驚きの中心を「AIがパソコンを操作する」に変更。「自律性のはしご」（答える→作る→操作する→任せる）を講座の背骨にした</li>
+<li><b>手の方が早い仕事もある</b>「2回頼み直してダメなら、残りは手で」を合言葉に。講師の失敗談として話す</li>
+<li><b>コンテキストとセッションの扱いを追加</b>AIの作業机のたとえ。毎回指示しなくて済む工夫、新しいチャットにすべき時、引き継ぎメモ</li>
+<li><b>コンパクトにして、本編と補足を分ける</b>補足は最後にまとめず、章の途中に挟む</li>
+<li><b>GeminiとCanva AIの使い分け、上限に当たりにくい使い方を追加</b>「得意な道具にバトンを渡す」。上限には種類があることを説明</li>
+<li><b>スライドを増やしてよい、目次を作る</b>44枚の構成に。章扉で目次を再表示</li>
+<li><b>スライドを作成</b>HTMLと配布用PDFを作成。GitHubには保存できなかったため、claude.aiのページとファイルで共有</li>
+</ol>
+
+<h2 id="structure">最終構成（45分）</h2>
+<p>全体の流れは「知る → 驚く → 使い分ける → 使いこなす」。</p>
+<table class="stack">
+<thead><tr><th>章</th><th>時間</th><th>ページ</th><th>主な内容</th></tr></thead>
+<tr><td>はじめに</td><td>3分</td><td>1〜4</td><td>表紙、目次、今日のゴール、挙手で質問</td></tr>
+<tr><td>第1章 AIはなぜ間違うのか</td><td>5分</td><td>5〜9</td><td>確率で続きを書いている／話を作る・会社を知らない／物知りで口のうまい新人／📎6つのパターン</td></tr>
+<tr><td>第2章 AIはパソコンを動かせる</td><td>8分</td><td>10〜17</td><td>自律性のはしご／人がAIの手足になっている／デモ（3枚）／📎エージェントとは／📎操作を任せるときの注意</td></tr>
+<tr><td>第3章 進化の4段階と作業机</td><td>5分</td><td>18〜23</td><td>4段階／新人ガイドのたとえ／作業机／机があふれる・自動圧縮／📎用語集</td></tr>
+<tr><td>第4章 使い分け</td><td>8分</td><td>24〜30</td><td>2つの軸／手の方が早い仕事／道具の使い分け／バトンを渡す／📎向き不向き一覧／📎道具の比較表</td></tr>
+<tr><td>第5章 無料版ChatGPTを使いこなす</td><td>11分</td><td>31〜41</td><td>上限の種類／当たりにくい6つの使い方／📎Before・After／伝える型／カスタム指示／📎設定の手順／新しいチャットにすべき時／引き継ぎメモ／📎決まり文句集／個人情報</td></tr>
+<tr><td>まとめ</td><td>2分＋質問</td><td>42〜44</td><td>今日の合言葉／質問タイム／📎参考リンク</td></tr>
+</table>
+<h3>今日の合言葉</h3>
+<ul>
+<li>AIは「物知りで口のうまい新人」（任せて、確認する）</li>
+<li>机はあふれる（1チャット1仕事、長くなったら引き継ぎメモ）</li>
+<li>得意な道具にバトンを渡す（調べる → 書く → 仕上げる）</li>
+<li>2回でダメなら、残りは手で</li>
+</ul>
+<h3>時間が押したときの削り方</h3>
+<ol>
+<li>デモを短くする（録画を早送りで見せる）</li>
+<li>第5章のコツは口頭で紹介し、補足ページに任せる</li>
+<li>4段階の進化は名前と一行の説明だけにする</li>
+</ol>
+
+<h2 id="facts">調べた情報（2026年12月時点）</h2>
+<table class="stack">
+<thead><tr><th>道具</th><th>内容</th><th>確かさ</th></tr></thead>
+<tr><td>ChatGPT無料版</td><td>普段の文章のやり取りはほぼ制限なし。ファイルのアップロード、画像生成、データ分析などは別に回数制限。1つのチャットに決まったメッセージ数の上限はない</td><td>公式ヘルプ</td></tr>
+<tr><td>ChatGPT無料版</td><td>プロジェクトは使える（ファイル5つまで）。カスタム指示、メモリ（簡易版）、一時チャットも使える</td><td>公式ヘルプ（一部2025年の情報）</td></tr>
+<tr><td>ChatGPT無料版</td><td>一度に扱える量（トークン数）</td><td>公式の数字が見つからず、スライドには書いていない</td></tr>
+<tr><td>Gemini無料版</td><td>机の広さは32,000トークン。使用量は5時間ごとに回復、週単位の上限あり。動画は5分、音声は10分まで</td><td>公式ヘルプと報道</td></tr>
+<tr><td>Canva AI無料版</td><td>AI機能は月ごとの回数枠があり、毎月リセット</td><td>回数は情報源によって数字がばらばらで、確定できず</td></tr>
+</table>
+<p class="meta">参考：<a href="https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq">ChatGPT Free Tier FAQ</a>／<a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">Projects in ChatGPT</a>／<a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/">Memory and new controls</a>／<a href="https://support.google.com/gemini/answer/16275805">Gemini Apps limits</a>／<a href="https://9to5google.com/2026/01/24/gemini-app-free-pro-features/">9to5Google</a>／<a href="https://www.canva.com/en/help/ai-access/">Canva AI access</a>／<a href="https://engadget.com/2234173/chatgpt-free-features-2026">Engadget</a></p>
+
+<h2 id="todo">残っている作業</h2>
+<ul>
+<li><b>デモ</b>：使うツールを決め、手順を固めて録画する。14枚目の枠に差し込む。13枚目の依頼文は仮のもの</li>
+<li><b>36枚目</b>：カスタム指示の例文の「〇〇」（担当業務）を埋める</li>
+<li><b>講座の直前</b>：無料版の仕様、設定画面のメニュー名を実際の画面で確認する。必要ならスクリーンショットを補足ページに入れる</li>
+<li><b>社内ルール</b>：AIに入れてよい情報の範囲を確認する</li>
+<li><b>GitHub</b>：保存したい場合は、GitHubの連携を直してからプッシュする</li>
+</ul>
+</main>
+</body>
+</html>
